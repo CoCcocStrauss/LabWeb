@@ -15,12 +15,14 @@ export function QuestionnairePage({
   response,
   onAnswer,
   stopAfter,
+  notice,
 }: {
   topic: TopicKey;
   stage: QuestionnaireStage;
   response: QuestionnaireResponse;
   onAnswer: (response: QuestionnaireResponse, done: boolean) => void;
   stopAfter?: number;
+  notice?: string;
 }) {
   const questions = getQuestions(topic, stage);
   const index = response.answers.length;
@@ -64,6 +66,7 @@ export function QuestionnairePage({
           <h1 className="study-title">
             {stage === "pretest" ? "对生活与未来的看法" : "阅读后的看法"}
           </h1>
+          {notice ? <p className="study-meta mt-2 text-neutral-600">{notice}</p> : null}
           <p className="questionnaire-scenario study-copy mt-3 rounded-lg bg-neutral-50 p-3 text-neutral-800">
             {context === "scenario"
               ? QUESTIONNAIRES[topic].scenario

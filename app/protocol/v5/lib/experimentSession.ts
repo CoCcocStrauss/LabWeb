@@ -1,4 +1,5 @@
 import { activeShares } from "./blinded";
+import { validVideoFallback } from "../../../lib/videoFallback";
 import {
   storedLabelSelection,
   LABEL_SELECTION_VERSION,
@@ -92,6 +93,7 @@ export type Phase =
   | "submitting"
   | "complete";
 export type ExperimentSession = {
+  assignmentFallback?: import("../../../lib/videoFallback").VideoFallbackRecord;
   schemaVersion: 5;
   questionnaireVersion: typeof QUESTIONNAIRE_VERSION;
   sessionId: string;
@@ -386,6 +388,9 @@ export function loadSession(uid: string): ExperimentSession | null {
     throw invalid();
   if (!s.rules || !Array.isArray(s.rules.items) || !s.microphonePermission)
     throw invalid();
+  if (s.assignmentFallback !== undefined && !validVideoFallback(s.assignmentFallback, {
+    uid:s.uid,sessionId:s.sessionId,conditionN:s.conditionN,topicKey:s.topicKey,pretestStartedAt:s.pretest.startedAt,
+  })) throw invalid();
   const comparison = s.posttest?.bestWorstComparison;
   if (s.phase === "comparison" && !comparison) throw invalid();
   if (comparison && (!s.endData || !s.blindedPostEvaluations?.completedAt ||
@@ -455,6 +460,7 @@ export function finalPayload(
     throw new Error("问卷尚未完成");
   return {
     ...session.endData,
+    ...(session.assignmentFallback ? { assignmentFallback: session.assignmentFallback } : {}),
     sessionId: session.sessionId,
     sessionSecret: session.sessionSecret,
     questionnaireVersion: session.questionnaireVersion,

@@ -80,6 +80,8 @@ const ReasonsPage = dynamic(
   () => import("./components/ReasonsPage").then((m) => m.ReasonsPage),
   { ssr: false, loading: LoadingScreen },
 );
+const V6Home = dynamic(() => import("./protocol/v6/Flow"), { ssr: false, loading: LoadingScreen });
+const V6Assignment = dynamic(() => import("./protocol/v6/Assignment"), { ssr: false, loading: LoadingScreen });
 const V5Home = dynamic(() => import("./protocol/v5/Flow"), { ssr: false, loading: LoadingScreen });
 const V4Home = dynamic(() => import("./protocol/v4/Flow"), { ssr: false, loading: LoadingScreen });
 const V2Home = dynamic(() => import("./compat/v2/Flow"), { ssr: false, loading: LoadingScreen });
@@ -619,6 +621,8 @@ function SessionFlow({
 function ExperimentFlow() {
   const searchParams = useSearchParams();
   const params = useMemo(() => parseParams(searchParams), [searchParams]);
+  if(searchParams.get("topic")==="autodrive") return <V6Home/>;
+  if(!searchParams.has("topic") && searchParams.get("videoGroup")==="1") return <V6Assignment/>;
   return params ? (
     <SessionFlow key={params.uid} params={params} />
   ) : (

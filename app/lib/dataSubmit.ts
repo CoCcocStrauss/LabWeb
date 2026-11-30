@@ -81,6 +81,7 @@ export function generateCompletionCode(length = 6): string {
 }
 
 export type SubmitExperimentDataInput = {
+  assignmentFallback?: import("./videoFallback").VideoFallbackRecord;
   sessionId: string;
   sessionSecret: string;
   rules: RulesResponse;
@@ -127,6 +128,7 @@ export type PretestInput = Pick<
   | "pretest"
   | "microphonePermission"
   | "preReasons"
+  | "assignmentFallback"
 >;
 
 export async function postJson<T>(

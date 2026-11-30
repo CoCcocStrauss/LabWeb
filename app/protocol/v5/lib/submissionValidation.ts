@@ -1,4 +1,5 @@
 import { validPermission, validReadingProtocol } from "./readingValidation";
+import { validVideoFallback } from "../../../lib/videoFallback";
 import {
   getQuestions,
   QUESTIONNAIRE_VERSION,
@@ -79,6 +80,10 @@ export function validPretest(value: unknown): value is PretestInput {
   )
     return false;
   return (
+    (value.assignmentFallback === undefined || validVideoFallback(value.assignmentFallback, {
+      uid: value.uid, sessionId: value.sessionId as string, conditionN: Number(value.conditionN), topicKey: value.topicKey,
+      pretestStartedAt: (value.pretest as QuestionnaireResponse)?.startedAt,
+    })) &&
     validPermission(value.microphonePermission) &&
     validQuestionnaire(value.pretest, value.topicKey, "pretest")
   );

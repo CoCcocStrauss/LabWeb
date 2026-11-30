@@ -370,6 +370,7 @@ function SessionFlow({
         <QuestionnairePage
           topic={session.topicKey}
           stage="pretest"
+          notice={session.assignmentFallback && session.pretest.answers.length === 0 ? "视频暂时无法播放，本次将改为纯文字任务。请根据下方情景作答。" : undefined}
           response={session.pretest}
           onAnswer={(pretest, done) =>
             update((s) => ({
@@ -392,6 +393,7 @@ function SessionFlow({
           uid: session.uid, sessionId: session.sessionId, sessionSecret: session.sessionSecret,
           conditionN: session.conditionN, topicKey: session.topicKey,
           questionnaireVersion: session.questionnaireVersion, pretest: session.pretest,
+          ...(session.assignmentFallback ? { assignmentFallback: session.assignmentFallback } : {}),
           microphonePermission: session.microphonePermission,
         }} onSaved={() => update((s) => ({ ...s, phase: "overview" }))} /> : null}
         onContinue={() => update((s) => {

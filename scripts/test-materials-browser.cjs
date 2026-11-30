@@ -4,6 +4,7 @@ const assert = require('node:assert/strict'), fs = require('node:fs'), path = re
 const out = path.join(require('node:os').tmpdir(), 'labweb-materials-20261125');
 fs.mkdirSync(out, { recursive: true });
 (async () => {
+ const n=Number(process.env.QA_MATERIAL_N||48);
  const browser = await chromium.launch({ channel: 'chrome', headless: true });
  let page;
  try {
@@ -16,7 +17,7 @@ fs.mkdirSync(out, { recursive: true });
     const real=Date.now;Date.now=()=>real()+Number(sessionStorage.getItem('qa_clock_offset')||0);
     Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:()=>Promise.reject(new DOMException('QA denied','NotAllowedError'))});
    });
-   await page.goto(`http://127.0.0.1:3210/?uid=${uid}&n=48&topic=${topic}`);
+   await page.goto(`http://127.0.0.1:3210/?uid=${uid}&n=${n}&topic=${topic}`);
    await page.getByRole('button',{name:'进入实验',exact:true}).click();
    const core=topic==='fertility'?'如果每个孩子从出生起每月领 800 元育儿补贴、直到 18 岁，你认为中国的生育率会明显提升吗？':'如果以后医院普遍用 AI 帮医生看病，你认为普通人看病被误诊、漏诊的情况会明显减少吗？';
    await page.getByText(core,{exact:true}).waitFor();
@@ -94,7 +95,7 @@ fs.mkdirSync(out, { recursive: true });
    await page.getByRole('button',{name:/^A\./}).click();
    await page.getByText('点击下方按钮后开始 150 秒阅读。',{exact:true}).waitFor();
    await page.getByRole('button',{name:'开始实验',exact:true}).click();
-   await page.locator('.feed-card').nth(47).waitFor();
+   await page.locator('.feed-card').nth(n-1).waitFor();
    await page.getByText(topic==='ai'?'AI 帮医生看病':'育儿补贴',{exact:true}).waitFor();
    const labelSelections=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).reading.posts.map(p=>[p.id,p.displayedLabelType,p.displayedLabelText]),key);
    const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../app/data/materials',topic+'.json'))),posts=new Map(Object.values(data.materials).flat().map(p=>[p.id,p]));
@@ -114,7 +115,7 @@ fs.mkdirSync(out, { recursive: true });
    const sharedIds=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).reading.actions.filter(a=>a.type==='share').map(a=>a.postId),key);
    const likedId=labelSelections.find(([id])=>!sharedIds.includes(id))[0];
    await page.locator('.feed-card[data-post-id="'+likedId+'"]').getByRole('button',{name:'点赞',exact:true}).click();
-   await page.reload();await page.locator('.feed-card').nth(47).waitFor();
+   await page.reload();await page.locator('.feed-card').nth(n-1).waitFor();
    assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).reading.posts.map(p=>[p.id,p.displayedLabelType,p.displayedLabelText]),key),labelSelections);
    await page.evaluate(k=>{const s=JSON.parse(localStorage.getItem(k)),real=Date.now()-Number(sessionStorage.getItem('qa_clock_offset')||0);sessionStorage.setItem('qa_clock_offset',String(s.reading.startTime+100100-real));},key);
    await page.getByRole('button',{name:'完成浏览',exact:true}).click();
@@ -170,7 +171,7 @@ await page.locator('#explanation-text').waitFor();assert.ok(!/2000|工作机会|
    assert.ok(saved.session.reading_metrics.detailIntervals.some(v=>v.postId===firstId&&v.durationMs>0));
    assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    fs.writeFileSync(path.join(out,`${topic}-result.json`),JSON.stringify({uid,passed:true,version:saved.session.questionnaire_version,counts:saved.counts,labels:labelSelections},null,2));
-   console.log(`PASS ${topic}: n=48, ${width}px, complete saved with v5 labels/reading/actions/blind data`);
+   console.log(`PASS ${topic}: n=${n}, ${width}px, complete saved with v5 labels/reading/actions/blind data`);
    await context.close();
   }
  }catch(e){if(page){await page.screenshot({path:path.join(out,'failure.png')}).catch(()=>{});fs.writeFileSync(path.join(out,'failure.txt'),await page.locator('body').innerText().catch(()=>''));}throw e;}

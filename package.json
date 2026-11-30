@@ -24,7 +24,11 @@
     "netlify:link": "npx --yes netlify-cli@23 link",
     "netlify:init": "npx --yes netlify-cli@23 init --manual",
     "deploy:preview": "npm run materials:check && npx --yes netlify-cli@23 deploy --build",
-    "deploy": "npm run materials:check && npx --yes netlify-cli@23 deploy --build --prod"
+    "deploy": "npm run materials:check && npx --yes netlify-cli@23 deploy --build --prod",
+    "test:autodrive": "node --test scripts/test-autodrive.cjs",
+    "test:browser:autodrive": "node scripts/test-autodrive-browser.cjs",
+    "test:video-fallback": "node --test scripts/test-video-fallback.cjs",
+    "test:browser:video-fallback": "node scripts/test-video-fallback-browser.cjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.8",
@@ -37,6 +41,7 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
     "@types/node": "^20.17.6",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",

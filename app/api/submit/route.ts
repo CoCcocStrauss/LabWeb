@@ -1,3 +1,4 @@
+import { validSubmission as validVideoVersion } from "../../protocol/v6/lib/submissionValidation";
 import { validSubmission as validLatest } from "../../protocol/v5/lib/submissionValidation";
 import { validSubmission as validV4Submission } from "../../protocol/v4/lib/submissionValidation";
 import { createHash } from "node:crypto";
@@ -21,11 +22,14 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
   }
+  const videoVersion = validVideoVersion(body);
   const latest = validLatest(body);
   const v4 = validV4Submission(body);
   const legacy = validLegacySubmission(body);
   const v2 = validV2Submission(body);
+  const withFallback = latest && !!(body as { assignmentFallback?: unknown })?.assignmentFallback;
   if (
+    !videoVersion &&
     !latest &&
     !v4 &&
     !validSubmission(body) &&
@@ -41,8 +45,8 @@ export async function POST(request: Request) {
     .digest("hex");
   try {
     const { data, error } = await getSupabaseAdmin().rpc(
-      latest
-        ? "submit_experiment_v7"
+      videoVersion ? "submit_experiment_v8" : latest
+        ? withFallback ? "submit_experiment_fallback_v1" : "submit_experiment_v7"
         : v4
           ? "submit_experiment_v5"
           : legacy

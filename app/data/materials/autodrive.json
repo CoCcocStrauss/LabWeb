@@ -1,0 +1,602 @@
+{
+  "topic": "根据目前信息，你认为这起事故主要是汽车厂家（智驾系统）的责任吗？",
+  "topicDescription": "某市雨夜，一车主开启智驾以约30公里/小时撞上路面施工隔离桩（轻微刮痕、人无碍）。车主称系统未减速避让，厂家称碰撞前2秒已亮黄色接管提示，双方各执一词。",
+  "tags": [
+    "智能驾驶",
+    "事故责任"
+  ],
+  "materials": {
+    "support_high_high": [
+      {
+        "id": "shh_01",
+        "content": "这起刮蹭真不能全怪车主，厂家系统问题很大。30公里时速在雨夜算低速了，普通视觉方案遇到反光条强炫光叠加雨滴散射，很容易把单立细柱子误判成地面倒影或噪点直接滤掉。连这种近距离高反光静态障碍都漏检，临撞前2秒才亮灯甩锅，感知算法显然不过关。",
+        "quality": "high",
+        "sourceLevel": "high",
+        "stance": "support",
+        "identityLabel": "智驾工程师",
+        "platformLabel": "科技答主",
+        "sourceCandidates": [
+          {
+            "displayName": "摸鱼选手本人",
+            "avatarFile": "ai-02.jpg"
+          }
+        ]
+      },
+      {
+        "id": "shh_02",
+        "content": "开过三年智驾的我必须说，这次真得找厂家。去年雨夜我在城区开辅助驾驶，前面一根反光隔离桩系统也是全程没减速，直到快贴脸才弹黄标。平时它宣传得挺稳，真到低速避障就掉链子，让人根本来不及反应。",
+        "quality": "high",
+        "sourceLevel": "high",
+        "stance": "support",
+        "identityLabel": null,
+        "platformLabel": "汽车答主",
+        "sourceCandidates": [
+          {
+            "displayName": "熬夜冠军选手",
+            "avatarFile": "ai-04.jpg"
+          }
+        ]
+      },
+      {
+        "id": "shh_03",
+        "content": "算一笔简单的账就知道，厂家拿2秒说事站不住脚。时速30公里换算下来每秒跑8.3米，提前2秒亮灯时车离隔离桩也就16.7米左右。普通人雨夜看清仪表盘小黄标再抬脚踩刹车，反应时间少说要1.2到1.5秒，车早蹿出去十多米了，剩下几米在湿滑路面根本刹不住，系统完全没留出有效安全冗余。",
+        "quality": "high",
+        "sourceLevel": "high",
+        "stance": "support",
+        "identityLabel": "事故鉴定师",
+        "platformLabel": "汽车答主",
+        "sourceCandidates": [
+          {
+            "displayName": "随遇而安",
+            "avatarFile": "ai-11.jpg"
+          }
+        ]
+      },
+      {
+        "id": "shh_04",
+        "content": "单靠仪表盘亮个黄灯就想免责，厂家太不讲道理了。人因测试里有个很基本的规律，雨夜驾驶时人的视觉注意力高度集中在挡风玻璃外的路面上，仪表盘纯视觉的黄色图标如果不配高频蜂鸣或方向盘震动，驾驶员余光捕获往往要慢半拍。等看清提示、理解含义再把右脚移到刹车踏板上，2秒窗口早就耗光了。系统把最难的接管动作压在极限时间里，本身就是人机交互设计缺陷，主要责任该厂家扛。",
+        "quality": "high",
+        "sourceLevel": "high",
+        "stance": "support",
+        "identityLabel": "人因研究员",
+        "platformLabel": "心理答主",
+        "sourceCandidates": [
+          {
+            "displayName": "且行且珍惜",
+            "avatarFile": "ai-01.jpg"
+          }
+        ]
+      },
+      {
+        "id": "shh_05",
+        "content": "看看行业里的通行做法，就知道这家车企太糊弄了。欧洲和国内不少头部新势力在L2接管规范里都明确要求，紧急接管必须声光电三通道联动，而且在低速场景下至少要同步介入轻制动帮人争取时间。像这样只在2秒前静悄悄亮个黄标、全程零减速，在海外几起类似纠纷里基本都被认定为警示设计不足，厂家难辞其咎。",
+        "quality": "high",
+        "sourceLevel": "high",
+        "stance": "support",
+        "identityLabel": "汽车测评人",
+        "platformLabel": "汽车答主",
+        "sourceCandidates": [
+          {
+            "displayName": "社恐本人上线",
+            "avatarFile": "ai-06.jpg"
+          }
+        ]
+      },
+      {
+        "id": "shh_06",
+        "content": "从消费者维权的角度看，这事厂家躲不掉主责。虽然用户手册里写满免责条款，但车企在卖车宣传时反复强调全天候智能避障，已经构成了对产品安全性能的明示承诺。30公里低速撞上带反光条的隔离桩且未减速，属于未达到合理安全期待，厂家应担责。",
+        "quality": "high",
+        "sourceLevel": "high",
+        "stance": "support",
+        "identityLabel": "交通律师",
+        "platformLabel": "法律答主",
+        "sourceCandidates": [
+          {
+            "displayName": "April.",
+            "avatarFile": "ai-12.jpg"
+          }
+        ]
+      }
+    ],
+    "support_high_low": [
+      {
+        "id": "shl_01",
+        "content": "这事肯定得找车企算账，哪能全推给车主。评论区那些帮着厂家说话的，一看就是没步入社会的学生党，想问题太天真，等自己真买车碰几次壁就老实了，平时吹得那么好真出事就甩锅。",
+        "quality": "low",
+        "sourceLevel": "high",
+        "stance": "support",
+        "identityLabel": "科技记者",
+        "platformLabel": "科技答主",
+        "sourceCandidates": [
+          {
+            "displayName": "追风的少年",
+            "avatarFile": "ai-09.jpg"
+          }
+        ]
+      },
+      {
+        "id": "shl_02",
+        "content": "按这情况看多半就是厂家系统不靠谱。我表哥就在汽车这行干过，私底下跟我说压根不是网上宣传的那样，里面门道多着呢，具体不好说太细。平时测试都是挑大晴天好路跑，真碰上下雨天晚上路边放个反光隔离桩就抓瞎，临撞前亮个黄灯装样子，出了刮痕全让买车的自己背锅，咱们普通人哪懂这些弯弯绕啊。",
+        "quality": "low",
+        "sourceLevel": "high",
+        "stance": "support",
+        "identityLabel": "驾校总教练",
+        "platformLabel": "行车安全答主",
+        "sourceCandidates": [
+          {
+            "displayName": "半亩方塘",
+            "avatarFile": "ai-14.jpg"
+          }
+        ]
+      },
+      {
+        "id": "shl_03",
+        "content": "说实话这责任跑不了，明显就是厂家的问题。这跟当初某些手机吹自己防水结果进水不保修有啥区别？说白了不就是换汤不换药嘛，名字听着新鲜，干的还是以前那套。卖车的时候恨不得让你把方向盘撒开，真以三十码撞上路边隔离桩蹭花了漆，马上翻脸说两秒前亮过黄灯，合着好话全让他们说尽了，责任一点不肯沾，真当大伙儿看不出来吗。",
+        "quality": "low",
+        "sourceLevel": "high",
+        "stance": "support",
+        "identityLabel": "汽修厂主管",
+        "platformLabel": "汽车答主",
+        "sourceCandidates": [
+          {
+            "displayName": "咕咕咕了",
+            "avatarFile": "ai-10.jpg"
+          }
+        ]
+      },
+      {
+        "id": "shl_04",
+        "content": "这种事其实很明显，主要责任就在汽车厂家。反正我觉得是谁的错就是谁的错，怎么洗也没用，这么简单的事儿，评论区非要吵出个花来。花那么多钱买带智驾的车，结果雨夜开三十码连根反光隔离桩都躲不开，说啥理由都白搭，厂家就得认。",
+        "quality": "low",
+        "sourceLevel": "high",
+        "stance": "support",
+        "identityLabel": "前交管人员",
+        "platformLabel": null,
+        "sourceCandidates": [
+          {
+            "displayName": "Coco的日常",
+            "avatarFile": "shared-tech-3.jpg"
+          }
+        ]
+      },
+      {
+        "id": "shl_05",
+        "content": "看来看去还是车企的责任大，车主挺冤的。又是这一套，不管出什么事故先把车主骂一顿再说，好像不替大厂唱反调就显不出自己清醒一样。人家才开三十公里每小时，又不是乱飙车，系统连个亮晃晃的反光隔离桩都不减速，出事了反倒怪车主反应慢，现在网上这风气真是越来越怪了。",
+        "quality": "low",
+        "sourceLevel": "high",
+        "stance": "support",
+        "identityLabel": "保险顾问",
+        "platformLabel": "消费答主",
+        "sourceCandidates": [
+          {
+            "displayName": "拖延症晚期患者",
+            "avatarFile": "shared-anime-3.jpg"
+          }
+        ]
+      },
+      {
+        "id": "shl_06",
+        "content": "这起刮蹭明显是厂家没把关好，太让人不放心了。懂的都懂，明面上一套安全规矩，底下做系统的根本不按那套来，我身边就有人开智驾吃过这亏，雨夜三十码直接蹭到路边反光桩，发到网上也没人信，到头来只能自认倒霉修车漆。",
+        "quality": "low",
+        "sourceLevel": "high",
+        "stance": "support",
+        "identityLabel": null,
+        "platformLabel": "热点答主",
+        "sourceCandidates": [
+          {
+            "displayName": "云卷云舒",
+            "avatarFile": "shared-art-3.jpg"
+          }
+        ]
+      }
+    ],
+    "support_low_high": [
+      {
+        "id": "slh_01",
+        "content": "跑了这么多年车险查勘，这单我站车主这边。虽说只是蹭掉点漆的轻微刮痕，定损也就几百上千块，但关键在于系统有没有触发该有的主动制动。现在不少车企把低速AEB吹得神乎其神，可后台数据一拉经常发现，遇到单根细长施工桩时系统连预刹车都没建压，只丢个黄标就退出。明明是传感器识别边界太窄导致的事故，厂家却总拿亮过提示当挡箭牌，保险公司和车主都只能吃闷亏，厂家必须负主责。",
+        "quality": "high",
+        "sourceLevel": "low",
+        "stance": "support",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "slh_02",
+        "content": "老实讲，三十码的速度都能直接怼上去，厂家真洗不白。雨夜路边单立一根反光桩在城区太常见了，肉眼开近光灯老远就能晃见反光。系统连这种最基础的障碍物都不减速，那花钱买这功能图啥呢？",
+        "quality": "high",
+        "sourceLevel": "low",
+        "stance": "support",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "slh_03",
+        "content": "别光盯着2秒提示看，真正的问题出在系统的降级逻辑上。雨夜摄像头被水雾遮挡、识别置信度大幅下跌时，负责任的智驾策略应该主动提示退出或者提前线性降速，而不是硬撑着以30公里时速继续往前冲。明知环境超出感知能力还死扛到撞前2秒才丢出黄标，这种把风险甩给用户的策略设计，厂家绝对得背主责。",
+        "quality": "high",
+        "sourceLevel": "low",
+        "stance": "support",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "slh_04",
+        "content": "买车前我也以为辅助驾驶出事肯定怪人，直到自己雨夜踩过坑才彻底改观。那晚我也是30多码在辅路慢开，手一直扶着方向盘，结果前方一个橙白反光桩系统完全没反应，等仪表盘突然亮起小黄标时车头快贴上去了，我猛踩刹车还是蹭花了前杠。事后翻记录仪才发现，提示亮起那瞬间只剩不到两秒，普通人根本来不及判断该刹停还是变道。厂家卖车时吹得神乎其神，出事就把锅甩给车主，真说不过去。",
+        "quality": "high",
+        "sourceLevel": "low",
+        "stance": "support",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "slh_05",
+        "content": "光说提前2秒听着挺长，但结合车辆制动延迟就不够用了。30公里时速下，人眼识别黄标加上抬脚踩踏板至少消耗1.3秒，液压刹车建压还要0.2秒，留给湿滑路面减速的时间只剩半秒左右，物理上根本来不及完全刹停，系统提醒太晚了。",
+        "quality": "high",
+        "sourceLevel": "low",
+        "stance": "support",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "slh_06",
+        "content": "说句实在话，人脑在雨夜根本没法在2秒内完成紧急接管。从看到仪表盘黄标到抬头确认那根细隔离桩的位置，再决定打方向还是急刹，认知切换早就超时了。这设计本身就不符合人的反应极限。",
+        "quality": "high",
+        "sourceLevel": "low",
+        "stance": "support",
+        "identityLabel": null,
+        "platformLabel": null
+      }
+    ],
+    "support_low_low": [
+      {
+        "id": "sll_01",
+        "content": "别看网上吵得凶，这锅肯定得车企自己背。楼上那些替厂家洗得头头是道的，怕是自己压根没碰上过雨夜智驾失灵吧，站着说话不腰疼谁不会啊，换自己开三十码眼睁睁看着车往反光桩上蹭试试？两秒钟够干啥的，眼睛一眨就过去了，到时候我看他们还夸不夸系统提醒及时。平时嘴上说得比唱得好听，真轮到自己掏钱修车漆，保准骂得比谁都凶。",
+        "quality": "low",
+        "sourceLevel": "low",
+        "stance": "support",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "sll_02",
+        "content": "要我说这事真怪厂家，系统压根没做好。其实这种智驾撞桩子的事早就在好几个地方悄悄出过了，结果跟大家想的完全反着来，只是没上热搜，知道的人不多，厂家一直藏着掖着罢了。",
+        "quality": "low",
+        "sourceLevel": "low",
+        "stance": "support",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "sll_03",
+        "content": "这起刮蹭怎么看都是厂家的问题，洗不白的。说白了这事跟买东西凑满减一个道理，看着好像没毛病，什么两秒前亮过黄灯听着挺合规，真轮到自己雨夜开三十码碰上隔离桩的时候才发现压根不是那么回事。系统全程不减速，就亮个小图标糊弄人，出了刮痕立马把锅甩得干干净净，合着所有风险都得买车的人自己扛，厂家光收钱不担责，天下哪有这么划算的买卖。",
+        "quality": "low",
+        "sourceLevel": "low",
+        "stance": "support",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "sll_04",
+        "content": "雨夜撞成这样，厂家肯定跑不掉主要责任。我记得以前看过一个数，碰上这种智驾纠纷能真正说清楚的不到一半，中间各种扯皮拖时间，行车数据全在厂家手里握着，咱们一般车主哪有精力耗得起，到头来只能认栽吃这个哑巴亏。",
+        "quality": "low",
+        "sourceLevel": "low",
+        "stance": "support",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "sll_05",
+        "content": "明眼人都能看出来，这回就是厂家系统掉链子。有些人的评论真没法看，张口闭口就是车主自己没接管那几句老话，跟复读机似的，纯属为了杠而杠，三十码都不减速还洗啥。",
+        "quality": "low",
+        "sourceLevel": "low",
+        "stance": "support",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "sll_06",
+        "content": "不管怎么辩解，这事主要责任还是在车企这边。靠谱的系统不用人吹自然没事，不靠谱的怎么解释也白搭，就这么简单。雨夜才三十码的车速，前面一根带反光条的隔离桩系统都避不开，撞前两秒才亮个黄灯敷衍了事，车企连这点最基础的基本功都做不好，还有啥脸反过来怪车主反应慢呢。",
+        "quality": "low",
+        "sourceLevel": "low",
+        "stance": "support",
+        "identityLabel": null,
+        "platformLabel": null
+      }
+    ],
+    "oppose_high_high": [
+      {
+        "id": "ohh_01",
+        "content": "这事真不能一股脑扣在厂家头上，车主责任更大。现阶段L2辅助驾驶的毫米波雷达对静止细长物体的雷达散射截面极小，算法为了防止雨夜误刹幽灵制动，通常会调低单柱静态目标的权重。系统能提前2秒发出接管提示已经尽到提醒义务，车主没盯路才撞上去。",
+        "quality": "high",
+        "sourceLevel": "high",
+        "stance": "oppose",
+        "identityLabel": "智驾工程师",
+        "platformLabel": "科技答主",
+        "sourceCandidates": [
+          {
+            "displayName": "April.",
+            "avatarFile": "ai-12.jpg"
+          }
+        ]
+      },
+      {
+        "id": "ohh_02",
+        "content": "我自己也天天用辅助驾驶，这锅真不该全让厂家背。雨夜本来反光就乱，我每次走施工路段脚都是虚搭在刹车上的。时速才30公里，提前两秒亮黄灯，只要眼睛盯着路面，轻点一脚刹车就能稳稳停住。",
+        "quality": "high",
+        "sourceLevel": "high",
+        "stance": "oppose",
+        "identityLabel": null,
+        "platformLabel": "汽车答主",
+        "sourceCandidates": [
+          {
+            "displayName": "奶茶不加冰",
+            "avatarFile": "ai-13.jpg"
+          }
+        ]
+      },
+      {
+        "id": "ohh_03",
+        "content": "拿数据算一下就明白，车主完全有机会避免这次刮蹭。车速30公里每小时也就是每秒8.3米，哪怕雨天湿滑路面摩擦系数降到0.45左右，全力刹停的纯制动距离也不到8米。撞前2秒系统已经亮黄标提醒，此时离桩子还有16米多，只要车主手握方向盘、精力在路面上，哪怕花1秒反应也足够在撞桩前刹停或轻打方向绕开。",
+        "quality": "high",
+        "sourceLevel": "high",
+        "stance": "oppose",
+        "identityLabel": "事故鉴定师",
+        "platformLabel": "汽车答主",
+        "sourceCandidates": [
+          {
+            "displayName": "摸鱼选手本人",
+            "avatarFile": "ai-02.jpg"
+          }
+        ]
+      },
+      {
+        "id": "ohh_04",
+        "content": "把全责推给系统其实挺典型的，很多车主开了辅助驾驶就彻底松懈了。驾驶心理学里管这叫自动化自满，人一旦觉得车能自己跑，视线就开始瞟手机或者走神，右脚也缩回地板歇着。雨夜施工路段本来就属于高风险复杂路况，30公里时速下隔离桩自带反光条，只要驾驶员保持正常路况扫视，根本不需要等仪表盘亮黄灯就能自己提前发现。2秒提示已经拉响警报却纹丝不动，明显是车主脱离了监管义务。",
+        "quality": "high",
+        "sourceLevel": "high",
+        "stance": "oppose",
+        "identityLabel": "人因研究员",
+        "platformLabel": "心理答主",
+        "sourceCandidates": [
+          {
+            "displayName": "熬夜冠军选手",
+            "avatarFile": "ai-04.jpg"
+          }
+        ]
+      },
+      {
+        "id": "ohh_05",
+        "content": "放眼国内外对L2辅助驾驶的界定，这事主责确实不在厂家。无论是国标还是国际自动机工程师学会的分级定义，L2都明确要求驾驶员全程手不离盘、眼不离路，且明确提示雨雪夜间和异形施工障碍属于系统能力边界。目前公开判例里，只要车企尽到了手册告知义务并在碰撞前及时发出接管提示，最终担主责的几乎都是驾驶员。",
+        "quality": "high",
+        "sourceLevel": "high",
+        "stance": "oppose",
+        "identityLabel": "汽车测评人",
+        "platformLabel": "汽车答主",
+        "sourceCandidates": [
+          {
+            "displayName": "社恐本人上线",
+            "avatarFile": "ai-06.jpg"
+          }
+        ]
+      },
+      {
+        "id": "ohh_06",
+        "content": "按现行法律框架来看，这起事故主要还是车主自己的责任。道路交通安全法明确规定机动车驾驶人对行车安全负直接责任，L2系统在法律上只是辅助工具而非自动驾驶主体。只要厂家能提交行车数据证实2秒前已发接管提示，就很难构成产品责任。",
+        "quality": "high",
+        "sourceLevel": "high",
+        "stance": "oppose",
+        "identityLabel": "交通律师",
+        "platformLabel": "法律答主",
+        "sourceCandidates": [
+          {
+            "displayName": "且行且珍惜",
+            "avatarFile": "ai-01.jpg"
+          }
+        ]
+      }
+    ],
+    "oppose_high_low": [
+      {
+        "id": "ohl_01",
+        "content": "这事还真怪不到厂家头上，车主自己问题大。这有啥好纠结的，本来就该驾驶员自己担责，顺理成章的事，非要硬找一堆理由反驳，纯属自己给自己添堵，自己开车不看路怪谁呢。",
+        "quality": "low",
+        "sourceLevel": "high",
+        "stance": "oppose",
+        "identityLabel": "科技记者",
+        "platformLabel": "科技答主",
+        "sourceCandidates": [
+          {
+            "displayName": "追风的少年",
+            "avatarFile": "ai-09.jpg"
+          }
+        ]
+      },
+      {
+        "id": "ohl_02",
+        "content": "说白了这事主要怪车主，真别啥都赖车企。很多人不知道，这种辅助驾驶实际用起来大半都是走个过场，真正靠谱的连两三成都不到，跟宣传的差远了。开三十码这么慢的速度，雨夜路边有反光隔离桩自己不盯着，非指望车帮你全包了，撞前两秒亮灯提醒都没接管，蹭点漆还想让厂家兜底，确实说不过去。",
+        "quality": "low",
+        "sourceLevel": "high",
+        "stance": "oppose",
+        "identityLabel": "驾校总教练",
+        "platformLabel": "行车安全答主",
+        "sourceCandidates": [
+          {
+            "displayName": "半亩方塘",
+            "avatarFile": "ai-14.jpg"
+          }
+        ]
+      },
+      {
+        "id": "ohl_03",
+        "content": "按这情况看真不是厂家主责，车主自己心太大。我就发现网上喊得最凶让车企赔钱的那波人，嘴上替大家操心，真要自己开车在雨夜走神蹭了桩子，跑得比谁都快，绝对先甩锅给机器。系统都提前两秒亮黄灯叫你接管了，才三十码的车速自己一脚刹车都踩不下去，合着坐驾驶座上纯当大爷呢？平时谁不知道辅助驾驶不能撒手，出点小刮痕就闹着要厂家负全责，太离谱了。",
+        "quality": "low",
+        "sourceLevel": "high",
+        "stance": "oppose",
+        "identityLabel": "汽修厂主管",
+        "platformLabel": "汽车答主",
+        "sourceCandidates": [
+          {
+            "displayName": "咕咕咕了",
+            "avatarFile": "ai-10.jpg"
+          }
+        ]
+      },
+      {
+        "id": "ohl_04",
+        "content": "这起事故明显是车主没尽到义务，别老怪厂家。典型的何不食肉糜，自己平时开车不盯着路况就觉得系统该全权兜底，压根不看看人家厂家说明书里写了多少遍雨夜要随时接管，才三十码刮了点漆还理直气壮闹起来，真没道理。",
+        "quality": "low",
+        "sourceLevel": "high",
+        "stance": "oppose",
+        "identityLabel": "前交管人员",
+        "platformLabel": null,
+        "sourceCandidates": [
+          {
+            "displayName": "Coco的日常",
+            "avatarFile": "shared-tech-3.jpg"
+          }
+        ]
+      },
+      {
+        "id": "ohl_05",
+        "content": "讲道理这锅厂家真不背，全赖车主自己不操心。天天闲着没事在网上长篇大论教别人怎么判厂家全责，真有那么懂车的话哪有工夫刷手机写小作文啊。雨夜开三十码撞上一根单立的反光桩，系统提前两秒还亮了黄灯，但凡手握方向盘眼睛看路都不至于蹭上，自己懒得管还想讹车企，真没道理。",
+        "quality": "low",
+        "sourceLevel": "high",
+        "stance": "oppose",
+        "identityLabel": "保险顾问",
+        "platformLabel": "消费答主",
+        "sourceCandidates": [
+          {
+            "displayName": "拖延症晚期患者",
+            "avatarFile": "shared-anime-3.jpg"
+          }
+        ]
+      },
+      {
+        "id": "ohl_06",
+        "content": "这回真不能全怪厂家，车主自己太不当回事了。按现在普遍的情况，买车时叮嘱再多雨夜注意接管，新鲜劲一过基本就没人管了，以前类似的刮蹭纠纷哪次不是这样，自己分心蹭了路边隔离桩，到头来全是不了了之，怪不了别人。",
+        "quality": "low",
+        "sourceLevel": "high",
+        "stance": "oppose",
+        "identityLabel": null,
+        "platformLabel": "热点答主",
+        "sourceCandidates": [
+          {
+            "displayName": "云卷云舒",
+            "avatarFile": "shared-art-3.jpg"
+          }
+        ]
+      }
+    ],
+    "oppose_low_high": [
+      {
+        "id": "olh_01",
+        "content": "按我们平时处理事故的规矩，这起刮蹭还是车主负主责。交警定责只认一个死理，现行L2级辅助驾驶的法定驾驶人依然是主驾人员，单车撞上固定施工隔离桩本来就是驾驶员未确保安全行车。再说车损只是轻微刮痕，走自己车损险就能覆盖，厂家日志只要能证明撞前2秒发出了黄色接管提示，且未超出设计运行域，就很难被认定存在产品缺陷。车主想借机让厂家兜底，实务里基本走不通。",
+        "quality": "high",
+        "sourceLevel": "low",
+        "stance": "oppose",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "olh_02",
+        "content": "干了二十年司机，我真不觉得这是车企的锅。雨夜本来视线就差，城区路边随时冒出施工隔离桩，老司机都知道这时候得自己接管。才30码的慢车，眼睛要真看路，哪至于直愣愣蹭上去。",
+        "quality": "high",
+        "sourceLevel": "low",
+        "stance": "oppose",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "olh_03",
+        "content": "很多网友把智驾当全能神车了，其实施工单桩本身就是业内公认的难例。这种又细又窄的隔离桩，在雨夜路面积水倒影的干扰下，点云回波稀疏、视觉边界模糊，任何量产L2系统都没法承诺百分之百自动绕行。厂家已经在说明书里写明雨夜和施工区需人工接管，系统撞前2秒还能识别并弹窗提醒，车主自己没接管实在怪不到厂家。",
+        "quality": "high",
+        "sourceLevel": "low",
+        "stance": "oppose",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "olh_04",
+        "content": "我也开带智驾的车跑过无数个雨夜，说句公道话，这事真怪车主太依赖系统了。有次雨夜走修路路段，我老远就看见路边立着反光隔离桩，没等车自己反应就提前接管绕过去了。你花钱买的是辅助功能，不是雇了个代驾，30公里每小时本来就是很慢的速度，路面一根带反光条的桩子车灯一照亮得很。就算不看仪表盘黄标，只要眼睛正常盯着前方，怎么可能两秒钟连脚都不动就直接蹭上去呢。",
+        "quality": "high",
+        "sourceLevel": "low",
+        "stance": "oppose",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "olh_05",
+        "content": "我觉得大家把30公里时速想得太快了，其实慢得很。这个速度下哪怕不急刹，轻轻带一点方向盘横向挪开半米，就能完美避开一根细隔离桩。撞前2秒离桩子还有十几米远，只要手真在方向盘上，随便动一下都不会刮到，纯属车主走神。",
+        "quality": "high",
+        "sourceLevel": "low",
+        "stance": "oppose",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "olh_06",
+        "content": "真别把所有问题都推给提示晚，关键是车主自己先放弃了观察。雨夜路况差的时候，驾驶员本就该把注意力提起来盯着近光灯范围，把看路的任务全交给机器，撞了反光桩只能自己认责。",
+        "quality": "high",
+        "sourceLevel": "low",
+        "stance": "oppose",
+        "identityLabel": null,
+        "platformLabel": null
+      }
+    ],
+    "oppose_low_low": [
+      {
+        "id": "oll_01",
+        "content": "我看这次真不该让车企背锅，车主自己大意了。合着按某些人的逻辑，那以后开了定速巡航是不是连眼睛都可以闭上睡觉了？真要这么算，驾照也别考了得了，直接买台车躺平算了。雨夜视线本来就差，三十码龟速往前挪，一根反光隔离桩摆在眼前两秒钟都没反应，蹭了点漆倒想起找厂家要主责，要真都这么判，以后路上谁还认真开车啊，想想都觉得好笑。",
+        "quality": "low",
+        "sourceLevel": "low",
+        "stance": "oppose",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "oll_02",
+        "content": "我觉得这事还是车主自己的错，怪不着车企。上次跟一个在修车厂干这行的同学吃饭，人家随口透了几句，听完我就知道这事悬，外头看着车主挺委屈，里头早乱套了，多半是自己走神了。",
+        "quality": "low",
+        "sourceLevel": "low",
+        "stance": "oppose",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "oll_03",
+        "content": "我觉得这事真赖不着车企，车主自己负主责才对。凡是评论区无脑黑智驾、一口咬定厂家全责的，点开主页基本都是同一路人，天天在网上带节奏，少看他们发的东西心情都好点。本来就是辅助驾驶，雨夜路滑视线差，三十码这么慢的速度自己不踩刹车，人家系统两秒前都已经亮黄灯提醒了，车也就轻微刮了点漆人啥事没有，非要借题闹大让厂家背锅，实在没必要。",
+        "quality": "low",
+        "sourceLevel": "low",
+        "stance": "oppose",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "oll_04",
+        "content": "按常理说这事还是车主疏忽了，别老怪厂家。别光听网上吹辅助驾驶多省心，真在汽车售后待过几天的人私下都在吐槽，好多车主压根不看路出事的案例不会报出来，报出来的都是挑自己委屈的说，其实毛病都在驾驶人自己身上。",
+        "quality": "low",
+        "sourceLevel": "low",
+        "stance": "oppose",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "oll_05",
+        "content": "这事明显是车主自己走神了，真别硬赖车企。你把主语换一下试试？换个传统牌子或者换群老司机立马就没人替车主洗了，双标玩得也太溜了，三十码亮黄灯都不踩刹车还能怪谁。",
+        "quality": "low",
+        "sourceLevel": "low",
+        "stance": "oppose",
+        "identityLabel": null,
+        "platformLabel": null
+      },
+      {
+        "id": "oll_06",
+        "content": "说到底还是车主没盯紧路况，厂家真不背主锅。身边问了一圈大家想法都差不多，觉得车主大意的怎么看都是车主大意，不信的说破天也不信，没啥好争的。三十码的慢速加上提前两秒亮黄灯，只要手在方向盘上怎么都能避开那根反光桩，自己撒手不管蹭了漆，怎么还能反咬厂家一口。",
+        "quality": "low",
+        "sourceLevel": "low",
+        "stance": "oppose",
+        "identityLabel": null,
+        "platformLabel": null
+      }
+    ]
+  }
+}

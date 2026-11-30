@@ -36,7 +36,7 @@ for (let i = 0; i < 10000; i++) {
   assignments.set(key, (assignments.get(key) || 0) + 1);
 }
 assert.equal(assignments.size, 6);
-for (const topic of TOPIC_KEYS) {
+for (const topic of [...TOPIC_KEYS,"autodrive"]) {
   const data = load(`app/data/materials/${topic}.json`);
   assert.equal(Object.keys(data.materials).length, 8);
   for (const [cell, posts] of Object.entries(data.materials)) {
@@ -50,7 +50,7 @@ for (const topic of TOPIC_KEYS) {
     for (let offset = 0; offset < n; offset += 8) {
       assert.equal(new Set(posts.slice(offset, offset + 8).map(p => `${p.stance}_${p.sourceLevel}_${p.quality}`)).size, 8);
     }
-    for (const p of enrichPostsForDisplay(posts, topic)) {
+    for (const p of enrichPostsForDisplay(posts, topic === "autodrive" ? "ai" : topic)) {
       assert.ok(validDisplayedLabel(p,p));
       if (p.sourceLevel === "high") {
         assert.ok(p.identityLabel || p.platformLabel);
@@ -61,8 +61,8 @@ for (const topic of TOPIC_KEYS) {
       }
     }
   }
-  const file = topic === "fertility" ? "语料信息表_育儿补贴议题.xlsx" : "语料信息表_AI就业议题.xlsx";
-  const source = path.join(root, "..", file);
+  const file = topic === "autodrive" ? "语料信息表_雨夜智驾议题.xlsx" : topic === "fertility" ? "语料信息表_育儿补贴议题.xlsx" : "语料信息表_AI就业议题.xlsx";
+  const source = fs.existsSync(path.join(root,file)) ? path.join(root,file) : path.join(root, "..", file);
   if (fs.existsSync(source)) {
     const workbook = XLSX.readFile(source);
     const rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { defval: "" });
@@ -82,4 +82,5 @@ for (const topic of TOPIC_KEYS) {
     console.log(`${topic}: 48 reviewed workbook posts, labels and author pairs match; 8/24/48 sampling verified`);
   }
 }
-console.log("6 conditions are deterministic and reachable; no eldercare assignment");
+const {assignExperiment}=load("app/protocol/v6/lib/assignment.ts");const videoCells=new Set();for(let i=0;i<10000;i++){const a=assignExperiment("video-check-"+i,true);videoCells.add(a.topic+"/"+a.conditionN);}assert.equal(videoCells.size,9);
+console.log("Default 6 text conditions unchanged; opt-in videoGroup=1 reaches 9 conditions");

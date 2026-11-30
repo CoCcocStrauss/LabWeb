@@ -1007,3 +1007,17 @@ body {
 .overview-step-heading { display: flex; align-items: baseline; gap: 10px; }
 .overview-step-number { color: #0875ca; font-weight: 600; }
 @media (min-width: 768px) { .overview-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Video-only protocol; text-topic layouts and timing are unchanged. */
+.video-player { width:100%; margin:0 auto; }
+.video-player video { display:block; width:100%; height: min(50dvh, 440px); object-fit:contain; background:#111; border-radius:10px; }
+.video-player-reading { padding: 8px 0 16px; max-width: 560px; }
+.video-player-reading video { height: min(38dvh, 300px); }
+.video-player-landscape { max-width: min(100%, 78.22dvh, 782px); }
+.video-player-landscape video { height: auto; aspect-ratio: 16 / 9; }
+.video-player-landscape.video-player-reading { max-width: min(100%, 67.55dvh, 533px); }
+.video-controls { display:flex; gap:20px; padding-block:8px; font-size:14px; color:#0875ca; }
+.video-controls button { min-height:40px; }
+.video-summary { margin-top:16px; line-height:1.6; color:#555; }
+.video-revisit { color:#0875ca; padding:8px 0; min-height:40px; font-size:14px; }
+.video-review { flex:none; max-height:55dvh; overflow:auto; }
