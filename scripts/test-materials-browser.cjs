@@ -98,7 +98,7 @@ fs.mkdirSync(out, { recursive: true });
    await page.getByText('点击下方按钮后开始 150 秒阅读。',{exact:true}).waitFor();
    await page.getByRole('button',{name:'开始实验',exact:true}).click();
    await page.locator('.feed-card').nth(n-1).waitFor();
-   await page.getByText(topic==='ai'?'AI 帮医生看病':'育儿补贴',{exact:true}).waitFor();
+   assert.equal(await page.locator('.reading-status > p').count(),0);
    const labelSelections=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).reading.posts.map(p=>[p.id,p.displayedLabelType,p.displayedLabelText]),key);
    const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../app/data/materials',topic+'.json'))),posts=new Map(Object.values(data.materials).flat().map(p=>[p.id,p]));
    for(const [id,type,text] of labelSelections){

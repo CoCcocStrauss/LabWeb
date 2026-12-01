@@ -47,7 +47,7 @@ fs.mkdirSync(out, { recursive: true });
    assert.ok((await read()).rules.overviewCompletedAt>=draft.rules.overviewEnteredAt);
    // Correct and incorrect comprehension paths both retain the minimal Ready page.
    await page.getByRole('button',{name:width<500?/^B\./:/^A\./}).click();
-   await page.getByText('教程已结束',{exact:true}).waitFor();
+   assert.equal(await page.getByText('教程已结束',{exact:true}).count(),0);
    assert.equal((await read()).reading,null);
    await page.screenshot({path:path.join(out,`${width}-ready.png`)});
    await page.getByRole('button',{name:'开始实验',exact:true}).click();

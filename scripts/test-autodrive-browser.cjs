@@ -209,7 +209,7 @@ fs.mkdirSync(out, { recursive: true });
       await page
         .getByText("点击下方按钮后开始 100 秒阅读。", { exact: true })
         .waitFor();
-      await page.getByText("教程已结束", { exact: true }).waitFor();
+      assert.equal(await page.getByText("教程已结束", { exact: true }).count(), 0);
       assert.equal((await read()).reading, null);
       await page.getByRole("button", { name: "开始实验", exact: true }).click();
       await page.locator("main.reading-feed .feed-card").nth(47).waitFor();

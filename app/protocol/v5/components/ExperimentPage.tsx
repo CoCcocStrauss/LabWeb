@@ -10,7 +10,7 @@ import {
   useState,
   type MouseEvent,
 } from "react";
-import { TOPIC_LABELS, type TopicKey } from "../../../data/topics";
+import type { TopicKey } from "../../../data/topics";
 import type { ActionLog, EndReason } from "../../../lib/dataSubmit";
 import {
   ReadingTracker,
@@ -611,7 +611,6 @@ export function ExperimentPage({
         remainingMs={remaining}
         shares={shares}
         title={materials.topic}
-        topicLabel={TOPIC_LABELS[topic]}
       />
       {returnNotice ? (
         <p className="reading-return-notice" role="status">

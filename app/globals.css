@@ -1026,18 +1026,20 @@ body {
 html[data-study-embed] .study-shell { width:100%; max-width:none; }
 
 /* Attitude questions: keep the full scenario, choices and next button together. */
+.questionnaire-screen { --study-body:18px; --study-title:24px; --question-copy:18px; --question-legend:20px; --question-title:24px; }
+.questionnaire-screen legend { font-size:var(--question-legend); }
 .questionnaire-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-.questionnaire-heading .questionnaire-progress { flex:none; margin:0; white-space:nowrap; font-size:13px; }
+.questionnaire-heading .questionnaire-progress { flex:none; margin:0; white-space:nowrap; font-size:14px; }
 .questionnaire-screen[data-fit-question] .questionnaire-header { padding-block:10px; }
-.questionnaire-screen[data-fit-question] .study-title { font-size:20px; line-height:1.35; }
-.questionnaire-screen[data-fit-question] .questionnaire-scenario { margin-top:8px; padding:10px; font-size:16px; line-height:1.5; }
+.questionnaire-screen[data-fit-question] .study-title { font-size:var(--question-title); line-height:1.35; }
+.questionnaire-screen[data-fit-question] .questionnaire-scenario { margin-top:8px; padding:10px; font-size:var(--question-copy); line-height:1.5; }
 .questionnaire-screen[data-fit-question] .questionnaire-body { padding-block:12px; }
-.questionnaire-screen[data-fit-question] legend { font-size:17px; line-height:1.5; }
+.questionnaire-screen[data-fit-question] legend { font-size:var(--question-legend); line-height:1.5; }
 .questionnaire-screen[data-fit-question] .questionnaire-options { gap:7px; margin-top:12px; }
-.questionnaire-screen[data-fit-question] .questionnaire-options label { min-height:44px; padding:8px; gap:8px; font-size:16px; line-height:1.4; }
-.questionnaire-screen[data-fit-question] .questionnaire-options input { width:16px; height:16px; }
+.questionnaire-screen[data-fit-question] .questionnaire-options label { min-height:48px; padding:8px; gap:8px; font-size:var(--question-copy); line-height:1.4; }
+.questionnaire-screen[data-fit-question] .questionnaire-options input { width:18px; height:18px; }
 .questionnaire-screen[data-fit-question] .study-footer { padding-block:8px; }
-.questionnaire-screen[data-fit-question] .study-footer button { min-height:44px; padding-block:8px; }
+.questionnaire-screen[data-fit-question] .study-footer button { min-height:48px; padding-block:8px; font-size:18px; }
 .questionnaire-screen[data-fit-question] .video-review { padding-inline:0; }
 @media (min-width:560px) {
   .questionnaire-screen[data-fit-question] .questionnaire-options { grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -1052,13 +1054,21 @@ html[data-study-embed] .study-shell { width:100%; max-width:none; }
   .questionnaire-screen[data-fit-question] .questionnaire-body { padding-block:8px; }
 }
 @media (min-width:560px) and (max-height:500px) {
-  .questionnaire-screen[data-fit-question] { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); grid-template-rows:minmax(0,1fr) auto; }
+  .questionnaire-screen[data-fit-question] { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); grid-template-rows:minmax(0,1fr) auto; }
   .questionnaire-screen[data-fit-question] .questionnaire-header { grid-column:1; grid-row:1 / -1; min-height:0; overflow-y:auto; border-right:1px solid #e5e5e5; }
   .questionnaire-screen[data-fit-question] .questionnaire-heading { flex-wrap:wrap; gap:4px; }
   .questionnaire-screen[data-fit-question] .questionnaire-header { padding-block:6px; }
   .questionnaire-screen[data-fit-question] .video-revisit { min-height:32px; padding-block:4px; }
   .questionnaire-screen[data-fit-question] .questionnaire-body { grid-column:2; grid-row:1; }
   .questionnaire-screen[data-fit-question] .study-footer { grid-column:2; grid-row:2; }
+}
+@media (max-width:350px) and (max-height:620px), (min-width:560px) and (max-height:360px) {
+  .questionnaire-screen { --study-body:17px; --question-copy:17px; --question-legend:18px; --question-title:22px; }
+  .questionnaire-screen[data-fit-question] .questionnaire-scenario { line-height:1.4; }
+  .questionnaire-screen[data-fit-question] .questionnaire-options { margin-top:10px; gap:6px; }
+  .questionnaire-screen[data-fit-question] .questionnaire-options label { min-height:44px; padding:6px; gap:6px; }
+  .questionnaire-screen[data-fit-question] .questionnaire-options input { width:16px; height:16px; }
+  .questionnaire-screen[data-fit-question] .questionnaire-body { padding-block:4px; }
 }
 
 /* A single-screen tutorial uses one or two neutral production cards. */
