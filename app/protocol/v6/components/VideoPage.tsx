@@ -26,6 +26,7 @@ export function VideoPage({
           metrics={metrics}
           onChange={onChange}
           surface="initial"
+          autoPlay
           onFailure={onFailure}
           simulateFailure={simulateFailure}
         />

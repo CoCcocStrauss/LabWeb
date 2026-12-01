@@ -60,12 +60,15 @@ export function QuestionnairePage({
     setSelected(null);
   };
   return (
-    <div className="questionnaire-screen study-shell study-screen">
+    <div className="questionnaire-screen study-shell study-screen" data-fit-question={context !== "none" || undefined}>
       {context !== "none" ? (
         <header className="questionnaire-header study-header study-pad border-b border-neutral-200 bg-white">
+          <div className="questionnaire-heading">
           <h1 className="study-title">
             {stage === "pretest" ? "对生活与未来的看法" : "阅读后的看法"}
           </h1>
+          <p className="questionnaire-progress study-meta text-neutral-500">第 {index + 1} / {questions.length} 题</p>
+          </div>
           {notice ? <p className="study-meta mt-2 text-neutral-600">{notice}</p> : null}
           <p className="questionnaire-scenario study-copy mt-3 rounded-lg bg-neutral-50 p-3 text-neutral-800">
             {context === "scenario"
@@ -78,11 +81,6 @@ export function QuestionnairePage({
         ref={bodyRef}
         className="questionnaire-body study-scroll study-pad py-5"
       >
-        {context !== "none" ? (
-          <p className="questionnaire-progress study-meta mb-3 text-neutral-500">
-            第 {index + 1} / {questions.length} 题
-          </p>
-        ) : null}
         <fieldset key={question.id}>
           <legend className="study-copy font-medium">{question.text}</legend>
           <div className="questionnaire-options">

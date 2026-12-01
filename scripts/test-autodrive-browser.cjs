@@ -62,7 +62,7 @@ fs.mkdirSync(out, { recursive: true });
         .click();
       for (let i = 0; i < 3; i++) {
         await page
-          .getByText("操作教程 · " + (i + 1) + "/3", { exact: true })
+          .getByRole("heading", { name: ["点击卡片，展开查看完整帖子", "点击「转发」按钮，至少转发 2 条", "留意剩余时间，浏览期间请勿切屏"][i], exact: true })
           .waitFor();
         await page.waitForFunction(
           () =>
@@ -176,9 +176,9 @@ fs.mkdirSync(out, { recursive: true });
       await page
         .getByRole("heading", { name: "请观看这则新闻视频", exact: true })
         .waitFor();
-      assert.equal(
-        (await read()).video.initialPlayedMs,
-        videoDraft.initialPlayedMs,
+      assert.ok(
+        (await read()).video.initialPlayedMs >= videoDraft.initialPlayedMs,
+        "reload preserves exposure; resumed autoplay may add real playback",
       );
       assert.equal((await read()).video.qualifiedAt, videoDraft.qualifiedAt);
       await next.click();

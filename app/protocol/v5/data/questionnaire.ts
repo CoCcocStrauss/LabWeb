@@ -46,7 +46,7 @@ export const MUSEUM_VALUE_MAP = {
 
 export const MUSEUM_QUESTION: Question = {
   id: "museum_photo_three",
-  text: "你是否支持博物馆允许观众在不使用闪光灯的情况下拍照？",
+  text: "你是否支持博物馆不允许观众拍照？",
   options: ["认同", "中立", "不认同"],
   context: "none",
 };

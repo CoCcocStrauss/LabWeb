@@ -28,9 +28,11 @@ export function VideoPlayer({
   const video = useRef<HTMLVideoElement>(null),
     latest = useRef({ metrics, onChange }),
     last = useRef<{ wall: number; media: number } | null>(null),
-    wasEnded = useRef(false);
+    wasEnded = useRef(false),
+    autoStartAttempted = useRef(false);
   latest.current = { metrics, onChange };
   const [error, setError] = useState(false);
+  const [autoPlayBlocked, setAutoPlayBlocked] = useState(false);
   const [layout, setLayout] = useState<"landscape" | "portrait" | null>(null);
   useEffect(() => {
     // Choose once on mount: do not fetch the wrong file during hydration or
@@ -43,6 +45,18 @@ export function VideoPlayer({
         : "portrait",
     );
   }, []);
+  const attemptAutoPlay = useCallback(() => {
+    const el = video.current;
+    if (!autoPlay || !el || autoStartAttempted.current || document.visibilityState !== "visible") return;
+    autoStartAttempted.current = true;
+    // 静音、行内播放更适合跨域 iframe；被浏览器拦截不属于媒体加载失败。
+    el.defaultMuted = true;
+    el.muted = true;
+    void el.play().catch((failure: unknown) => {
+      if (failure instanceof DOMException && failure.name === "NotAllowedError")
+        setAutoPlayBlocked(true);
+    });
+  }, [autoPlay]);
   const update = useCallback(
     (patch: Partial<VideoMetrics>) => {
       const v = { ...latest.current.metrics, ...patch };
@@ -93,6 +107,7 @@ export function VideoPlayer({
     const timer = setInterval(sample, 250);
     const changed = () => {
       if (document.visibilityState === "hidden") video.current?.pause();
+      else attemptAutoPlay();
       reset();
     };
     document.addEventListener("visibilitychange", changed);
@@ -100,7 +115,7 @@ export function VideoPlayer({
       clearInterval(timer);
       document.removeEventListener("visibilitychange", changed);
     };
-  }, [sample, reset]);
+  }, [sample, reset, attemptAutoPlay]);
   return (
     <section
       className={`video-player video-player-${surface}${layout ? ` video-player-${layout}` : ""}`}
@@ -123,6 +138,11 @@ export function VideoPlayer({
         autoPlay={autoPlay}
         loop={loop}
         muted={autoPlay ? true : undefined}
+        onLoadStart={() => {
+          autoStartAttempted.current = false;
+          setAutoPlayBlocked(false);
+        }}
+        onCanPlay={attemptAutoPlay}
         onLoadedData={() => {
           setError(false);
           update({ videoLoaded: true, muted: video.current?.muted ?? false });
@@ -133,6 +153,7 @@ export function VideoPlayer({
             update({ durationMs: Math.round(duration * 1000) });
         }}
         onPlay={() => {
+          setAutoPlayBlocked(false);
           if (wasEnded.current) {
             update({ replayCount: latest.current.metrics.replayCount + 1 });
             wasEnded.current = false;
@@ -162,6 +183,17 @@ export function VideoPlayer({
             });
         }}
       />
+      {autoPlayBlocked && !error ? (
+        <button
+          type="button"
+          className="study-control mt-2 rounded-full bg-[#0084ff] px-5 py-2 text-white"
+          onClick={() => {
+            void video.current?.play().catch(() => setAutoPlayBlocked(true));
+          }}
+        >
+          点击播放视频
+        </button>
+      ) : null}
       <div className="video-controls">
         <button
           type="button"

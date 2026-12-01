@@ -40,6 +40,7 @@ export function TutorialPage({
   return (
     <div className="study-shell study-screen tutorial-screen">
       <main className="study-scroll study-pad py-5" key={step.id}>
+        <div className="tutorial-intro">
         <h1 className="study-title mt-1">{step.title}</h1>
         <p className="study-copy mt-3">{step.text}</p>
         {stepIndex === 2 ? (
@@ -47,6 +48,7 @@ export function TutorialPage({
             <p className="tutorial-focus-note">请勿切屏或离开页面，频繁离开可能导致无法通过审核。</p>
           </div>
         ) : null}
+        </div>
         <TutorialPreview key={step.id} stepIndex={stepIndex} onRunningChange={(running) => setDemoState({ step: step.id, running })} selections={response.demoLabelSelections} />
       </main>
       <footer className="study-footer study-pad border-t border-neutral-200">

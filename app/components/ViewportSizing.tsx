@@ -7,6 +7,7 @@ export function ViewportSizing() {
   useEffect(() => {
     const viewport = window.visualViewport;
     const root = document.documentElement;
+    root.toggleAttribute("data-study-embed", window.parent !== window && new URL(window.location.href).searchParams.get("embed") === "credamo");
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
@@ -31,6 +32,7 @@ export function ViewportSizing() {
       root.style.removeProperty("--study-height");
       root.style.removeProperty("--study-top");
       root.removeAttribute("data-study-compact");
+      root.removeAttribute("data-study-embed");
     };
   }, []);
   return null;

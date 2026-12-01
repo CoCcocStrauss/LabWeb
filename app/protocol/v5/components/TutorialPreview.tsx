@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useTutorialFit } from "../../../lib/useTutorialFit";
 import { CompactPostCard } from "../../../components/CompactPostCard";
 import { pinCardToViewport } from "../../../lib/scrollPinning";
 import { DualZoneFeed } from "../../../components/DualZoneFeed";
@@ -12,19 +13,7 @@ import { ReadingStatus } from "./ReadingStatus";
 const POSTS = [
   TUTORIAL_POSTS[0],
   { id: "practice-b", displayName: "示例用户B", sourceLevel: "low" as const,
-    content: "周末在家读书也很放松。找一本感兴趣的书，留一段不被打扰的时间，慢慢看就好。" },
-  { id: "practice-c", displayName: "示例用户C", sourceLevel: "low" as const,
-    content: "我喜欢在天气好的时候整理阳台。给植物浇水，再把椅子挪到窗边，坐一会儿也很舒服。" },
-  { id: "practice-d", displayName: "示例用户D", sourceLevel: "low" as const,
-    content: "和朋友一起做顿饭是不错的周末安排。大家分头准备食材，边做边聊，过程也很有意思。" },
-  { id: "practice-e", displayName: "示例用户E", sourceLevel: "low" as const,
-    content: "我常带着相机在附近走走。熟悉的小路在不同的天气里也有不一样的风景，随手记录下来很有意思。" },
-  { id: "practice-f", displayName: "示例用户F", sourceLevel: "low" as const,
-    content: "整理房间后心情会轻松一些。把常用的东西放在顺手的位置，下次找起来就方便了。" },
-  { id: "practice-g", displayName: "示例用户G", sourceLevel: "low" as const,
-    content: "有空的时候我会听一张完整的专辑。不急着换歌，听到后面常常会发现之前没留意的旋律。" },
-  { id: "practice-h", displayName: "示例用户H", sourceLevel: "low" as const,
-    content: "附近的小菜市场值得逛一逛。看看当季的水果，和摊主聊两句，再决定今天晚饭做什么。" },
+    content: "周末在家读书很放松。读几页喜欢的书，慢慢享受安静的时间。" },
 ];
 
 export function TutorialPreview({ stepIndex, selections, onRunningChange }: {
@@ -43,6 +32,7 @@ export function TutorialPreview({ stepIndex, selections, onRunningChange }: {
   const [cursor, setCursor] = useState({ x: 16, y: 24, visible: false, ripple: 0 });
   const root = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
+  const cardCount = useTutorialFit(viewport);
   const anchor = useRef<{ id: string; top: number } | null>(null);
   const [read, setRead] = useState<string[]>([]);
   const toggleExpanded = (id: string) => {
@@ -53,23 +43,7 @@ export function TutorialPreview({ stepIndex, selections, onRunningChange }: {
   };
   const toggle = (ids: string[], id: string) => ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id];
 
-  useLayoutEffect(() => {
-    const demo = root.current, scroller = demo?.closest<HTMLElement>(".study-scroll");
-    if (!demo || !scroller) return;
-    const fit = () => {
-      const status = demo.querySelector<HTMLElement>(".reading-status");
-      const caption = demo.parentElement?.querySelector<HTMLElement>(".tutorial-demo-caption");
-      const available = scroller.getBoundingClientRect().bottom - demo.getBoundingClientRect().top - scroller.scrollTop -
-        (status?.offsetHeight ?? 0) - (caption?.offsetHeight ?? 40) - 10;
-      demo.style.setProperty("--tutorial-preview-max-height", `${Math.max(180, Math.min(440, available))}px`);
-    };
-    const observer = new ResizeObserver(fit);
-    observer.observe(scroller);
-    const status = demo.querySelector(".reading-status");
-    if (status) observer.observe(status);
-    fit(); window.addEventListener("resize", fit);
-    return () => { observer.disconnect(); window.removeEventListener("resize", fit); };
-  }, []);
+
 
   useEffect(() => {
     if (stepIndex !== 2) return;
@@ -88,7 +62,7 @@ export function TutorialPreview({ stepIndex, selections, onRunningChange }: {
     setRead([]);
     if (viewport.current) viewport.current.scrollTop = 0;
     setCursor({ x: 16, y: 24, visible: true, ripple: 0 });
-    const secondId = () => root.current?.querySelector('.dual-zone-feed[data-columns="4"]') ? "practice-c" : "practice-b";
+    const secondId = () => viewport.current?.querySelector('[data-post-id="practice-b"]') ? "practice-b" : String(POSTS[0].id);
     const target = (second = false) => root.current?.querySelector<HTMLElement>(
       stepIndex === 1 ? '.feed-card > .feed-actions button:last-child'
         : `[data-post-id="${second ? secondId() : POSTS[0].id}"] .feed-content-button`,
@@ -127,7 +101,7 @@ export function TutorialPreview({ stepIndex, selections, onRunningChange }: {
 
   return (
     <section className="tutorial-practice" aria-label="真实阅读页练习">
-      <div className="tutorial-demo" ref={root} data-demo-step={`step_${stepIndex + 1}`} data-manual={!running}
+      <div className="tutorial-demo" ref={root} data-demo-step={`step_${stepIndex + 1}`} data-manual={!running} data-card-count={cardCount}
         aria-busy={running}
         onClickCapture={(event) => {
           if (running && event.nativeEvent.isTrusted) { event.preventDefault(); event.stopPropagation(); }
@@ -146,7 +120,7 @@ export function TutorialPreview({ stepIndex, selections, onRunningChange }: {
               if (card) pinCardToViewport(card as HTMLElement, saved.top, scroller);
               anchor.current = null;
             }}
-            items={POSTS.map((original) => {
+            items={POSTS.slice(0, cardCount).map((original) => {
               const id = String(original.id), post = { ...original, ...selections?.[id] };
               return { id, pinned: anchor.current?.id === id, expanded: expanded.includes(id), node:
                 <CompactPostCard post={post} expanded={expanded.includes(id)} read={read.includes(id)}

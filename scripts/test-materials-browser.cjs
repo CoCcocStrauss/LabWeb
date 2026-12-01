@@ -38,7 +38,7 @@ fs.mkdirSync(out, { recursive: true });
     await page.getByRole('heading',{name:heading,exact:true}).waitFor();
     assert.equal(await page.locator('.tutorial-screen > header').count(),0);
     const demo=page.locator('.tutorial-demo'), cards=demo.locator('.feed-card');
-    assert.equal(await cards.count(),8);
+    const cardCount=await cards.count();assert.ok([1,2].includes(cardCount));
     assert.equal(await demo.locator('.dual-zone-feed').getAttribute('data-columns'),width>=1024?'4':'2');
     const footer=await page.getByRole('button',{name:'下一步',exact:true}).boundingBox();
     assert.ok(footer.y>=0&&footer.y+footer.height<=height,'tutorial next button remains on screen');
@@ -48,11 +48,11 @@ fs.mkdirSync(out, { recursive: true });
      if(i===1) await demo.getByText('已转发 1 条（至少 2 条）',{exact:true}).waitFor();
      await page.waitForFunction(()=>document.querySelector('.tutorial-demo')?.dataset.manual==='true');
      assert.ok(await page.getByRole('button',{name:'下一步',exact:true}).isEnabled(),'demo completion unlocks next without hands-on');
-     assert.equal(await demo.locator('.is-expanded').count(),i===0?1:0);
+     assert.equal(await demo.locator('.is-expanded').count(),i===0&&cardCount>1?1:0);
      await demo.getByText('已转发 0 条（至少 2 条）',{exact:true}).waitFor();
      await page.waitForTimeout(1000);
-     assert.equal(await demo.locator('.is-expanded').count(),i===0?1:0,'automatic round does not repeat');
-     if(i===0){assert.equal(await demo.locator('.is-expanded').getAttribute('data-post-id'),width>=1024?'practice-c':'practice-b');await demo.getByRole('button',{name:'收起',exact:true}).click();}
+     assert.equal(await demo.locator('.is-expanded').count(),i===0&&cardCount>1?1:0,'automatic round does not repeat');
+     if(i===0&&cardCount>1){assert.equal(await demo.locator('.is-expanded').getAttribute('data-post-id'),'practice-b');await demo.getByRole('button',{name:'收起',exact:true}).click();}
      if(width>=768){
       const replayBox=await page.getByRole('button',{name:'重播演示',exact:true}).boundingBox();
       assert.ok(replayBox.y+replayBox.height<=footer.y,'replay control remains above the footer');
@@ -60,10 +60,12 @@ fs.mkdirSync(out, { recursive: true });
      await page.screenshot({path:path.join(out,topic+'-tutorial-ready-'+(i+1)+'.png')});
      await cards.first().locator('.feed-content-button').click();
      await demo.locator('.feed-card.is-expanded').waitFor();
-     await cards.nth(1).locator('.feed-content-button').click();
-     assert.equal(await demo.locator('.feed-card.is-expanded').count(),1,'tutorial uses global single-open');
-     assert.equal(await cards.first().getByRole('button',{name:'收起',exact:true}).count(),0);
-     await cards.nth(1).getByRole('button',{name:'收起',exact:true}).click();
+     if(cardCount>1){
+      await cards.nth(1).locator('.feed-content-button').click();
+      assert.equal(await demo.locator('.feed-card.is-expanded').count(),1,'tutorial uses global single-open');
+      assert.equal(await cards.first().getByRole('button',{name:'收起',exact:true}).count(),0);
+      await cards.nth(1).getByRole('button',{name:'收起',exact:true}).click();
+     }else await cards.first().getByRole('button',{name:'收起',exact:true}).click();
      await cards.first().getByRole('button',{name:'转发',exact:true}).click();
      await demo.getByText('已转发 1 条（至少 2 条）',{exact:true}).waitFor();
      await cards.first().getByRole('button',{name:'已转发',exact:true}).click();

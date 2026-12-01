@@ -47,10 +47,8 @@ export function TutorialPage({
   };
   return (
     <div className="study-shell study-screen tutorial-screen">
-      <header className="study-header study-pad border-b">
-        操作教程 · {stepIndex + 1}/3
-      </header>
       <main className="study-scroll study-pad py-5" key={step.id}>
+        <div className="tutorial-intro">
         <h1 className="study-title mt-1">{step.title}</h1>
         <p className="study-copy mt-3">{step.text}</p>
         {stepIndex === 2 ? (
@@ -60,6 +58,7 @@ export function TutorialPage({
             </p>
           </div>
         ) : null}
+        </div>
         <TutorialPreview
           key={step.id}
           stepIndex={stepIndex}
