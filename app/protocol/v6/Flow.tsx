@@ -1,4 +1,5 @@
 "use client";
+import { resolveCueParams, generatePostCues } from "../../lib/postCues";
 import { newBlind } from "./lib/blinded";
 import { BlindPage } from "./components/BlindPage";
 import { OverviewPage } from "./components/OverviewPage";
@@ -129,23 +130,17 @@ function parseParams(searchParams: URLSearchParams) {
   if (!uid || uid.length > 200) return null;
   const n = searchParams.get("n");
   const topic = searchParams.get("topic")?.trim();
-  const manual = n !== null || topic !== undefined;
-  if (
-    manual &&
-    (![8, 24, 48].includes(Number(n)) || !topic || !isTopicKey(topic))
-  )
-    return null;
-  const assigned = manual
-    ? {
-        conditionN: Number(n) as ConditionN,
-        topic: topic! as "autodrive",
-      }
-    : assignCondition(uid);
+  if (topic && !isTopicKey(topic)) return null;
+  let condition;
+  try { condition = resolveCueParams(uid, n, searchParams.get("cue")); } catch { return null; }
+  const manual = n !== null || !!topic;
+  const assigned = { ...condition, topic: (topic || assignCondition(uid).topic) as "autodrive" };
   return {
     uid,
     ...assigned,
     returnUrl: sanitizeReturnUrl(searchParams.get("returnUrl")),
     manual,
+    cueExplicit: searchParams.has("cue"),
   };
 }
 
@@ -170,7 +165,8 @@ function SessionFlow({
         existing &&
         params.manual &&
         (existing.conditionN !== params.conditionN ||
-          existing.topicKey !== params.topic)
+          existing.topicKey !== params.topic ||
+          (params.cueExplicit && (existing.cueCondition ?? "none") !== params.cueCondition))
       ) {
         throw new Error(
           "此链接的分组与已保存的进度不一致。请使用原链接继续，或联系实验员。",
@@ -602,13 +598,16 @@ function SessionFlow({
           durationSeconds={READING_DURATION_MS / 1000}
           onStart={() => {
             const materials = getMaterialsForTopic(session.topicKey);
-            const posts = enrichPostsForDisplay(
+            const rawPosts = enrichPostsForDisplay(
               blockRandomize(materials.materials, session.conditionN),
               session.topicKey,
             );
+            const postCues = generatePostCues(rawPosts, session.cueCondition ?? "none");
+            const posts = rawPosts.map(p => ({...p, postCue: postCues[p.id], socialProofEnabled: session.cueCondition === "social_proof"}));
             const now = Date.now();
             update((s) => ({
               ...s,
+              postCues,
               phase: "experiment",
               reading: {
                 posts,

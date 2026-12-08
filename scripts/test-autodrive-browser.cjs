@@ -51,7 +51,7 @@ fs.mkdirSync(out, { recursive: true });
         });
       });
       await page.goto(
-        "http://127.0.0.1:3210/?uid=" + uid + "&n=48&topic=autodrive",
+        "http://127.0.0.1:3210/?uid=" + uid + "&n=48&topic=autodrive&cue=" + (process.env.QA_CUE || "none"),
       );
       await page
         .getByRole("heading", { name: "接下来的实验流程", exact: true })
@@ -348,6 +348,9 @@ fs.mkdirSync(out, { recursive: true });
       assert.ok(saved.session.completed_at);
       assert.equal(saved.session.topic_key, "autodrive");
       assert.equal(saved.session.experiment_version, "2026-11-28-v6");
+      assert.equal(saved.session.reading_metrics.experimentVersion, "2026-12-08-v7");
+      assert.equal(saved.session.reading_metrics.cueCondition, process.env.QA_CUE || "none");
+      assert.equal(Object.keys(saved.session.reading_metrics.postCues).length,48);
       assert.ok(saved.session.video_metrics.videoLoaded);
       assert.ok(
         saved.session.video_metrics.initialPlayedMs >= 15000 ||

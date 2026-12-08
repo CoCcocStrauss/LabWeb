@@ -1,3 +1,4 @@
+import { assignFive } from "../../../lib/postCues";
 import { assignCondition as oldAssign } from "../../v5/lib/conditionAssignment";
 function hash(s: string) {
   let h = 2166136261;
@@ -20,5 +21,5 @@ export function assignExperiment(
     position -= w;
     return position < 0;
   })![0];
-  return { topic, conditionN: [8, 24, 48][hash(uid + ":n") % 3] };
+  return { topic, ...assignFive(uid) };
 }

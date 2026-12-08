@@ -1111,3 +1111,6 @@ html[data-study-embed] .study-shell { width:100%; max-width:none; }
   .tutorial-demo .time-meter { margin-top:3px; }
   .tutorial-demo .tutorial-preview-feed { padding:2px; }
 }
+
+/* Experimental source cue, visually distinct from author credentials. */
+.feed-ai-cue { align-self:flex-start; margin:8px 0 4px; padding:3px 7px; border:1px solid #d4d4d4; border-radius:5px; color:#525252; background:#f5f5f5; font-size:12px; line-height:1.5; }

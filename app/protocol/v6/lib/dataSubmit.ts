@@ -10,7 +10,7 @@ export type SubmitExperimentDataInput = Omit<
   topicKey: "autodrive";
   pretest: QuestionnaireResponse;
   posttest: QuestionnaireResponse;
-  experimentVersion: "2026-11-28-v6";
+  experimentVersion: "2026-11-28-v6" | "2026-12-08-v7";
   video: VideoMetrics;
 };
 export type PretestInput = Pick<

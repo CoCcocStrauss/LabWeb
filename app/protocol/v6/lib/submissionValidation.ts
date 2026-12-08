@@ -105,7 +105,7 @@ export function validSubmissionWith(
     !pretestCheck(value) ||
     !record(value) ||
     !validVideo(value.video) ||
-    value.experimentVersion !== QUESTIONNAIRE_VERSION
+    ![QUESTIONNAIRE_VERSION, "2026-12-08-v7"].includes(value.experimentVersion as string)
   )
     return false;
   const b = value as PretestInput & Record<string, unknown>;

@@ -1,4 +1,5 @@
 "use client";
+import { formatSocialCount, type PostCue } from "../lib/postCues";
 import { LABEL_SELECTION_VERSION } from "../lib/labelSelection";
 import { Heart, Share2 } from "lucide-react";
 import { useRef, type MouseEvent, type Ref } from "react";
@@ -57,6 +58,7 @@ export function PostAuthor({
 }
 
 export function PostActions({
+  cue,
   liked,
   shared,
   disabled = false,
@@ -64,6 +66,7 @@ export function PostActions({
   onLike,
   onShare,
 }: {
+  cue?: PostCue;
   liked: boolean;
   shared: boolean;
   disabled?: boolean;
@@ -75,6 +78,7 @@ export function PostActions({
     <div className="feed-actions">
       <button
         type="button"
+        aria-label={liked ? "已赞" : "点赞"}
         aria-pressed={liked}
         disabled={disabled}
         onClick={(e) => {
@@ -84,10 +88,11 @@ export function PostActions({
         className={liked ? "is-selected" : ""}
       >
         <Heart aria-hidden size={18} fill={liked ? "currentColor" : "none"} />
-        <span>{liked ? "已赞" : "点赞"}</span>
+        <span>{cue ? (cue.displayedLikes === null ? null : formatSocialCount(cue.displayedLikes + Number(liked))) : (liked ? "已赞" : "点赞")}</span>
       </button>
       <button
         type="button"
+        aria-label={shared ? "已转发" : "转发"}
         aria-pressed={shared}
         disabled={disabled || shareDisabled}
         onClick={(e) => {
@@ -97,7 +102,7 @@ export function PostActions({
         className={shared ? "is-selected" : ""}
       >
         <Share2 aria-hidden size={18} />
-        <span>{shared ? "已转发" : "转发"}</span>
+        <span>{cue ? (cue.displayedShares === null ? null : formatSocialCount(cue.displayedShares + Number(shared))) : (shared ? "已转发" : "转发")}</span>
       </button>
     </div>
   );
@@ -241,7 +246,9 @@ export function CompactPostCard({
           <span className="feed-open">展开全文</span>
         </button>
       )}
+      {post.postCue?.aiLabeled ? <p className="feed-ai-cue">疑似由AI生成</p> : null}
       <PostActions
+        cue={post.socialProofEnabled ? post.postCue : undefined}
         liked={liked}
         shared={shared}
         disabled={disabled}

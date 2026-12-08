@@ -62,6 +62,7 @@ export function prepareTextFallback(
     conditionN: source.conditionN,
     topic: record.assignedTopic,
     returnUrl: source.returnUrl,
+    cueCondition: source.cueCondition,
   });
   target.sessionId = source.sessionId;
   target.sessionSecret = source.sessionSecret;

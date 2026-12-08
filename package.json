@@ -28,7 +28,8 @@
     "test:autodrive": "node --test scripts/test-autodrive.cjs",
     "test:browser:autodrive": "node scripts/test-autodrive-browser.cjs",
     "test:video-fallback": "node --test scripts/test-video-fallback.cjs",
-    "test:browser:video-fallback": "node scripts/test-video-fallback-browser.cjs"
+    "test:browser:video-fallback": "node scripts/test-video-fallback-browser.cjs",
+    "test:cues": "node --test scripts/test-post-cues.cjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.8",

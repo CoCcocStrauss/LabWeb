@@ -1,3 +1,6 @@
+import { validCuePayload } from "../../lib/postCues";
+import { getMaterialsForTopic } from "../../lib/materialsRegistry";
+import { getMaterialsForTopic as videoMaterials } from "../../protocol/v6/lib/materialsRegistry";
 import { validSubmission as validVideoVersion } from "../../protocol/v6/lib/submissionValidation";
 import { validSubmission as validLatest } from "../../protocol/v5/lib/submissionValidation";
 import { validSubmission as validV4Submission } from "../../protocol/v4/lib/submissionValidation";
@@ -37,6 +40,9 @@ export async function POST(request: Request) {
     !validLegacySubmission(body)
   )
     return NextResponse.json({ error: "Invalid payload" }, { status: 400 });
+  if ((videoVersion || latest) && !validCuePayload(body, Object.values(videoVersion ? videoMaterials("autodrive").materials : getMaterialsForTopic((body as {topicKey: "ai"|"fertility"}).topicKey).materials).flat())) {
+    return NextResponse.json({ error: "Invalid cue assignment" }, { status: 400 });
+  }
   const { sessionSecret, ...payload } = body as typeof body & {
     sessionSecret?: string;
   };
@@ -55,7 +61,11 @@ export async function POST(request: Request) {
               ? "submit_experiment_v3"
               : "submit_experiment_v4",
       {
-        p_payload: payload,
+        // Existing v8 RPC validates its video protocol version. The independent
+        // cue experiment version and complete assignment remain in readingMetrics JSON.
+        p_payload: videoVersion && (payload as {experimentVersion?: string}).experimentVersion === "2026-12-08-v7"
+          ? { ...payload, experimentVersion: "2026-11-28-v6" }
+          : payload,
         p_payload_hash: digest,
         p_completion_code: generateCompletionCode(),
         ...(!legacy

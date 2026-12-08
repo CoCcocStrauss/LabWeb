@@ -1,10 +1,10 @@
 // Run qa-server.cjs + qa-app.cjs first. Local memory database only.
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path');
-const out = path.join(require('node:os').tmpdir(), 'labweb-materials-20261125');
+const out = path.join(require('node:os').tmpdir(), 'labweb-materials-20261125-'+(process.env.QA_CUE||'none'));
 fs.mkdirSync(out, { recursive: true });
 (async () => {
- const n=Number(process.env.QA_MATERIAL_N||48);
+ const n=Number(process.env.QA_MATERIAL_N||48),cue=process.env.QA_CUE||"none";
  const browser = await chromium.launch({ channel: 'chrome', headless: true });
  let page;
  try {
@@ -17,7 +17,7 @@ fs.mkdirSync(out, { recursive: true });
     const real=Date.now;Date.now=()=>real()+Number(sessionStorage.getItem('qa_clock_offset')||0);
     Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:()=>Promise.reject(new DOMException('QA denied','NotAllowedError'))});
    });
-   await page.goto(`http://127.0.0.1:3210/?uid=${uid}&n=${n}&topic=${topic}`);
+   await page.goto(`http://127.0.0.1:3210/?uid=${uid}&n=${n}&topic=${topic}&cue=${cue}`);
    await page.getByRole('button',{name:'进入实验',exact:true}).click();
    const core=topic==='fertility'?'如果每个孩子从出生起每月领 800 元育儿补贴、直到 18 岁，你认为中国的生育率会明显提升吗？':'如果以后医院普遍用 AI 帮医生看病，你认为普通人看病被误诊、漏诊的情况会明显减少吗？';
    await page.getByText(core,{exact:true}).waitFor();
@@ -37,6 +37,7 @@ fs.mkdirSync(out, { recursive: true });
 
     await page.getByRole('heading',{name:heading,exact:true}).waitFor();
     assert.equal(await page.locator('.tutorial-screen > header').count(),0);
+    assert.equal(await page.locator(".feed-ai-cue").count(),0);
     const demo=page.locator('.tutorial-demo'), cards=demo.locator('.feed-card');
     const cardCount=await cards.count();assert.ok([1,2].includes(cardCount));
     assert.equal(await demo.locator('.dual-zone-feed').getAttribute('data-columns'),width>=1024?'4':'2');
@@ -99,6 +100,9 @@ fs.mkdirSync(out, { recursive: true });
    await page.getByRole('button',{name:'开始实验',exact:true}).click();
    await page.locator('.feed-card').nth(n-1).waitFor();
    assert.equal(await page.locator('.reading-status > p').count(),0);
+   if(cue==='ai_label')assert.equal(await page.locator('.feed-ai-cue').count(),24);
+   if(cue==='social_proof')assert.equal(await page.locator('.feed-actions button:first-child span').evaluateAll(xs=>xs.filter(x=>x.textContent.trim()).length),24);
+   const cueSelections=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).postCues,key);
    const labelSelections=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).reading.posts.map(p=>[p.id,p.displayedLabelType,p.displayedLabelText]),key);
    const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../app/data/materials',topic+'.json'))),posts=new Map(Object.values(data.materials).flat().map(p=>[p.id,p]));
    for(const [id,type,text] of labelSelections){
@@ -118,6 +122,7 @@ fs.mkdirSync(out, { recursive: true });
    const likedId=labelSelections.find(([id])=>!sharedIds.includes(id))[0];
    await page.locator('.feed-card[data-post-id="'+likedId+'"]').getByRole('button',{name:'点赞',exact:true}).click();
    await page.reload();await page.locator('.feed-card').nth(n-1).waitFor();
+   assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).postCues,key),cueSelections);
    assert.deepEqual(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).reading.posts.map(p=>[p.id,p.displayedLabelType,p.displayedLabelText]),key),labelSelections);
    await page.evaluate(k=>{const s=JSON.parse(localStorage.getItem(k)),real=Date.now()-Number(sessionStorage.getItem('qa_clock_offset')||0);sessionStorage.setItem('qa_clock_offset',String(s.reading.startTime+100100-real));},key);
    await page.getByRole('button',{name:'完成浏览',exact:true}).click();
@@ -126,7 +131,7 @@ fs.mkdirSync(out, { recursive: true });
    await page.getByText('记不清了',{exact:true}).click();await page.getByRole('button',{name:'下一步',exact:true}).click();
    for(let i=0;i<4;i++){
     await page.getByRole('heading',{name:`内容评价（${i+1} / 4）`,exact:true}).waitFor();
-    assert.equal(await page.locator('.feed-identities,.feed-actions,.feed-author,.feed-avatar,.blind-post img').count(),0);
+    assert.equal(await page.locator('.feed-identities,.feed-actions,.feed-author,.feed-avatar,.blind-post img,.feed-ai-cue').count(),0);
     const blindContent=await page.evaluate(k=>{const s=JSON.parse(localStorage.getItem(k)),a=s.blindedPostEvaluations.answers.find(a=>a.answeredAt===null);return s.blindedPostEvaluations.items.find(p=>p.postId===a.postId).content},key);
     assert.equal((await page.locator('.blind-post').innerText()).trim(),blindContent.trim());
     assert.equal(await page.locator('[aria-label="高信源认证"],.ring-amber-400').count(),0);
@@ -163,6 +168,10 @@ await page.locator('#explanation-text').waitFor();assert.ok(!/2000|工作机会|
    await page.getByRole('radio').nth(1).check();await page.getByRole('button',{name:'提交',exact:true}).click();
    await page.getByRole('heading',{name:'本部分已完成',exact:true}).waitFor();
    const saved=await(await fetch('http://127.0.0.1:3211/_qa/state?uid='+uid)).json();
+   assert.equal(saved.session.reading_metrics.experimentVersion,'2026-12-08-v7');
+   assert.equal(saved.session.reading_metrics.cueCondition,cue);
+   assert.deepEqual(saved.session.reading_metrics.postCues,cueSelections);
+   assert.equal(Object.keys(saved.session.reading_metrics.postCues).length,n);
    assert.equal(saved.session.rules.presentationVersion,'three-step-overview-v2');
    assert.equal(saved.session.rules.overviewEnteredAt,overviewBefore.overviewEnteredAt);
    assert.ok(saved.session.rules.overviewCompletedAt>=saved.session.rules.overviewEnteredAt);

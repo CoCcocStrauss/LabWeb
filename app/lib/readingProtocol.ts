@@ -95,7 +95,7 @@ export type ReadingAlert = {
   flashes: number;
   completedAt: number | null;
 };
-export type ReadingMetrics = {
+export type ReadingMetrics = import("./postCues").CueSession & {
   interactionVersion?: "single-open-comparison-v1";
   unlockShownAtMs?: number | null;
   packingVersion?: "free-rect-top-first-v1" | "dual-zone-grid-v1";

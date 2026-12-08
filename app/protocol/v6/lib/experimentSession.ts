@@ -1,3 +1,4 @@
+import { EXPERIMENT_VERSION, cueMetadata, type CueSession } from "../../../lib/postCues";
 import { newVideo, validVideoDraft } from "./video";
 import { activeShares } from "./blinded";
 import {
@@ -93,7 +94,7 @@ export type Phase =
   | "post_museum"
   | "submitting"
   | "complete";
-export type ExperimentSession = {
+export type ExperimentSession = CueSession & {
   assignmentFallback?: import("../../../lib/videoFallback").VideoFallbackRecord;
   schemaVersion: 6;
   questionnaireVersion: typeof QUESTIONNAIRE_VERSION;
@@ -116,7 +117,7 @@ export type ExperimentSession = {
   explanation: ExplanationResponse | null;
   reasons: null;
   video: import("./video").VideoMetrics;
-  experimentVersion: "2026-11-28-v6";
+  experimentVersion: "2026-11-28-v6" | typeof EXPERIMENT_VERSION;
   blindedPostEvaluations: import("./blinded").BlindResponse | null;
   interruptions: Interruption[];
 };
@@ -126,8 +127,12 @@ export function createSession(params: {
   conditionN: ConditionN;
   topic: TopicKey;
   returnUrl: string | null;
+  cueCondition?: import("../../../lib/postCues").CueCondition;
 }): ExperimentSession {
   return {
+    experimentVersion: EXPERIMENT_VERSION,
+    cueCondition: params.cueCondition ?? "none",
+    postCues: {},
     schemaVersion: 6,
     questionnaireVersion: QUESTIONNAIRE_VERSION,
     sessionId: crypto.randomUUID(),
@@ -140,7 +145,6 @@ export function createSession(params: {
     returnUrl: params.returnUrl,
     phase: "overview",
     video: newVideo(),
-    experimentVersion: "2026-11-28-v6",
     rules: (() => {
       const now = Date.now();
       return { ...newRules(now), overviewEnteredAt: now };
@@ -242,7 +246,7 @@ export function loadSession(uid: string): ExperimentSession | null {
   if (
     !s ||
     s.schemaVersion !== 6 ||
-    s.experimentVersion !== QUESTIONNAIRE_VERSION ||
+    ![QUESTIONNAIRE_VERSION, EXPERIMENT_VERSION].includes(s.experimentVersion) ||
     !validVideoDraft(s.video) ||
     s.questionnaireVersion !== QUESTIONNAIRE_VERSION ||
     s.uid !== uid ||
@@ -503,6 +507,8 @@ export function finalPayload(
     throw new Error("问卷尚未完成");
   return {
     ...session.endData,
+    ...cueMetadata(session),
+    readingMetrics: { ...session.endData.readingMetrics, ...cueMetadata(session) },
     sessionId: session.sessionId,
     sessionSecret: session.sessionSecret,
     questionnaireVersion: session.questionnaireVersion,

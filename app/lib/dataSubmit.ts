@@ -80,7 +80,7 @@ export function generateCompletionCode(length = 6): string {
   return code;
 }
 
-export type SubmitExperimentDataInput = {
+export type SubmitExperimentDataInput = import("./postCues").CueSession & {
   assignmentFallback?: import("./videoFallback").VideoFallbackRecord;
   sessionId: string;
   sessionSecret: string;

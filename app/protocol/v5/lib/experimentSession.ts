@@ -1,3 +1,4 @@
+import { EXPERIMENT_VERSION, cueMetadata, type CueSession } from "../../../lib/postCues";
 import { activeShares } from "./blinded";
 import { validVideoFallback } from "../../../lib/videoFallback";
 import {
@@ -92,7 +93,7 @@ export type Phase =
   | "post_museum"
   | "submitting"
   | "complete";
-export type ExperimentSession = {
+export type ExperimentSession = CueSession & {
   assignmentFallback?: import("../../../lib/videoFallback").VideoFallbackRecord;
   schemaVersion: 5;
   questionnaireVersion: typeof QUESTIONNAIRE_VERSION;
@@ -123,8 +124,12 @@ export function createSession(params: {
   conditionN: ConditionN;
   topic: TopicKey;
   returnUrl: string | null;
+  cueCondition?: import("../../../lib/postCues").CueCondition;
 }): ExperimentSession {
   return {
+    experimentVersion: EXPERIMENT_VERSION,
+    cueCondition: params.cueCondition ?? "none",
+    postCues: {},
     schemaVersion: 5,
     questionnaireVersion: QUESTIONNAIRE_VERSION,
     sessionId: crypto.randomUUID(),
@@ -460,6 +465,8 @@ export function finalPayload(
     throw new Error("问卷尚未完成");
   return {
     ...session.endData,
+    ...cueMetadata(session),
+    readingMetrics: { ...session.endData.readingMetrics, ...cueMetadata(session) },
     ...(session.assignmentFallback ? { assignmentFallback: session.assignmentFallback } : {}),
     sessionId: session.sessionId,
     sessionSecret: session.sessionSecret,

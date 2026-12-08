@@ -14,6 +14,8 @@ import { shuffleArray, type PostItem } from "./blockRandomize";
 export type PostItemWithDisplay = PostItem &
   Partial<DisplayedLabelSelection> & {
     displayName: string;
+  socialProofEnabled?: boolean;
+  postCue?: import("./postCues").PostCue;
     avatarFile?: string;
     /** enrichPosts 写入；与材料里的 identityLabel/platformLabel 相同 */
     identityLabel?: string | null;

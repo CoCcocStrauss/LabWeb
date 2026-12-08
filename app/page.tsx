@@ -101,16 +101,16 @@ function parseParams(searchParams: URLSearchParams) {
   const uid = searchParams.get("uid")?.trim();
   if (!uid || uid.length > 200) return null;
   const n = searchParams.get("n");
-  const topic = searchParams.get("topic")?.trim();
+  const topic = searchParams.get("topic")?.trim() || assignCondition(uid).topic;
   const manual = n !== null || topic !== undefined;
   if (
     manual &&
-    (![8, 16, 24, 48].includes(Number(n)) || !topic || !isTopicKey(topic))
+    ((n !== null && ![8, 16, 24, 48].includes(Number(n))) || !topic || !isTopicKey(topic))
   )
     return null;
   const assigned = manual
     ? {
-        conditionN: Number(n) as ConditionN,
+        conditionN: (n === null ? assignCondition(uid).conditionN : Number(n)) as ConditionN,
         topic: topic! as "ai" | "fertility",
       }
     : assignCondition(uid);

@@ -13,6 +13,8 @@ export type PostCardData = Partial<DisplayedLabelSelection> & {
   content: string;
   sourceLevel: SourceLevel;
   displayName: string;
+  socialProofEnabled?: boolean;
+  postCue?: import("../lib/postCues").PostCue;
   avatarFile?: string;
   /** 高信源专用：现实职业身份标签（灰色）；null 则不显示 */
   identityLabel?: string | null;
