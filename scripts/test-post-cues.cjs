@@ -22,9 +22,9 @@ test('all 3 topics: exact per-cell balance, valid integer ranges, stable seriali
 test('compact/expanded cues, original integers immutable, neutral cards unaffected',()=>{
  const p={id:'sample',content:'中性示例内容',displayName:'示例',sourceLevel:'low',postCue:{aiLabeled:true,socialProofTier:'none',displayedLikes:null,displayedShares:null}};
  const props={post:p,liked:false,shared:false,shareDisabled:false,onLike(){},onShare(){},onOpen(){}};
- for(const expanded of [false,true])assert.equal((render(React.createElement(CompactPostCard,{...props,expanded})).match(/疑似由AI生成/g)||[]).length,1);
- const neutral={...p,postCue:undefined};assert.ok(!render(React.createElement(CompactPostCard,{...props,post:neutral})).includes('疑似由AI生成'));
+ for(const expanded of [false,true])assert.equal((render(React.createElement(CompactPostCard,{...props,expanded})).match(/疑似AI生成/g)||[]).length,1);
+ const neutral={...p,postCue:undefined};assert.ok(!render(React.createElement(CompactPostCard,{...props,post:neutral})).includes('疑似AI生成'));
  const social={...p,socialProofEnabled:true,postCue:{aiLabeled:false,socialProofTier:'low',displayedLikes:14,displayedShares:2}};
- const html=render(React.createElement(CompactPostCard,{...props,post:social,liked:true,shared:true}));assert.ok(html.includes('>15<')&&html.includes('>3<'));assert.equal(social.postCue.displayedLikes,14);
+ const html=render(React.createElement(CompactPostCard,{...props,post:social,liked:true,shared:true}));assert.ok(html.includes('> 15<')&&html.includes('> 3<'));assert.equal(social.postCue.displayedLikes,14);
  for(const [n,want] of [[0,'0'],[999,'999'],[1800,'1.8k'],[2000,'2k'],[16420,'1.6w']])assert.equal(c.formatSocialCount(n),want);
 });

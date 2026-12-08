@@ -26,9 +26,9 @@ function ready(topic,n,cue){
    const saved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key),before=saved.postCues;
    if(cue==='social_proof'){
     const id=Object.keys(before).find(id=>before[id].socialProofTier==='low'),card=page.locator(`[data-post-id="${id}"]`),p=before[id];
-    const like=card.getByRole('button',{name:'点赞',exact:true});await like.click();assert.equal(await card.getByRole('button',{name:'已赞',exact:true}).innerText(),String(p.displayedLikes+1));
-    await card.getByRole('button',{name:'已赞',exact:true}).click();assert.equal(await like.innerText(),String(p.displayedLikes));
-    await card.getByRole('button',{name:'转发',exact:true}).click();await page.getByRole('button',{name:'确认',exact:true}).click();assert.equal(await card.getByRole('button',{name:'已转发',exact:true}).innerText(),String(p.displayedShares+1));
+    const like=card.getByRole('button',{name:'点赞',exact:true});await like.click();assert.equal(await card.getByRole('button',{name:'已赞',exact:true}).innerText(),'已赞 '+String(p.displayedLikes+1));
+    await card.getByRole('button',{name:'已赞',exact:true}).click();assert.equal(await like.innerText(),'点赞 '+String(p.displayedLikes));
+    await card.getByRole('button',{name:'转发',exact:true}).click();await page.getByRole('button',{name:'确认',exact:true}).click();assert.equal(await card.getByRole('button',{name:'已转发',exact:true}).innerText(),'已转发 '+String(p.displayedShares+1));
    }
    const id=cue==='ai_label'?Object.keys(before).find(id=>before[id].aiLabeled):saved.reading.posts[0].id;
    const card=page.locator(`[data-post-id="${id}"]`);await card.locator('.feed-content-button').click();await card.getByRole('button',{name:'收起',exact:true}).waitFor();

@@ -1,14 +1,17 @@
 "use client";
+import { ReadingCompletionHint } from "../../../components/ReadingCompletionHint";
 export function ReadingStatus({
   remainingMs,
   shares,
   title,
   annotate = false,
+  showCompletionHint = false,
 }: {
   remainingMs: number;
   shares: number;
   title: string;
   annotate?: boolean;
+  showCompletionHint?: boolean;
 }) {
   const seconds = Math.ceil(remainingMs / 1000),
     time = `${Math.floor(seconds / 60)
@@ -27,6 +30,7 @@ export function ReadingStatus({
           <span>已转发 {shares} 条（至少 2 条）</span>
         </span>
       </div>
+      {showCompletionHint ? <ReadingCompletionHint remainingMs={remainingMs} shares={shares} unlockRemainingMs={50000} /> : null}
       <div
         className="reading-meter time-meter"
         role="progressbar"

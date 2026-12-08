@@ -608,6 +608,7 @@ export function ExperimentPage({
   return (
     <div className="study-shell study-screen experiment-shell">
       <ReadingStatus
+        showCompletionHint
         remainingMs={remaining}
         shares={shares}
         title={materials.topic}

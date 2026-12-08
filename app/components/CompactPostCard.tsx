@@ -75,7 +75,7 @@ export function PostActions({
   onShare: (e: MouseEvent<HTMLButtonElement>) => void;
 }) {
   return (
-    <div className="feed-actions">
+    <div className="feed-actions" data-social-proof={cue ? "true" : undefined}>
       <button
         type="button"
         aria-label={liked ? "已赞" : "点赞"}
@@ -88,7 +88,10 @@ export function PostActions({
         className={liked ? "is-selected" : ""}
       >
         <Heart aria-hidden size={18} fill={liked ? "currentColor" : "none"} />
-        <span>{cue ? (cue.displayedLikes === null ? null : formatSocialCount(cue.displayedLikes + Number(liked))) : (liked ? "已赞" : "点赞")}</span>
+        <span>
+          {liked ? "已赞" : "点赞"}
+          {cue?.displayedLikes != null ? <span data-social-count="likes">{" "}{formatSocialCount(cue.displayedLikes + Number(liked))}</span> : null}
+        </span>
       </button>
       <button
         type="button"
@@ -102,7 +105,10 @@ export function PostActions({
         className={shared ? "is-selected" : ""}
       >
         <Share2 aria-hidden size={18} />
-        <span>{cue ? (cue.displayedShares === null ? null : formatSocialCount(cue.displayedShares + Number(shared))) : (shared ? "已转发" : "转发")}</span>
+        <span>
+          {shared ? "已转发" : "转发"}
+          {cue?.displayedShares != null ? <span data-social-count="shares">{" "}{formatSocialCount(cue.displayedShares + Number(shared))}</span> : null}
+        </span>
       </button>
     </div>
   );
@@ -246,7 +252,6 @@ export function CompactPostCard({
           <span className="feed-open">展开全文</span>
         </button>
       )}
-      {post.postCue?.aiLabeled ? <p className="feed-ai-cue">疑似由AI生成</p> : null}
       <PostActions
         cue={post.socialProofEnabled ? post.postCue : undefined}
         liked={liked}
@@ -256,6 +261,7 @@ export function CompactPostCard({
         onLike={onLike}
         onShare={onShare}
       />
+      {post.postCue?.aiLabeled ? <p className="feed-ai-cue">疑似AI生成</p> : null}
     </article>
   );
 }

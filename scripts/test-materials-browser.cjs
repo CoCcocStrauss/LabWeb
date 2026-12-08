@@ -101,7 +101,7 @@ fs.mkdirSync(out, { recursive: true });
    await page.locator('.feed-card').nth(n-1).waitFor();
    assert.equal(await page.locator('.reading-status > p').count(),0);
    if(cue==='ai_label')assert.equal(await page.locator('.feed-ai-cue').count(),24);
-   if(cue==='social_proof')assert.equal(await page.locator('.feed-actions button:first-child span').evaluateAll(xs=>xs.filter(x=>x.textContent.trim()).length),24);
+   if(cue==='social_proof')assert.equal(await page.locator('[data-social-count=likes]').count(),24);
    const cueSelections=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).postCues,key);
    const labelSelections=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).reading.posts.map(p=>[p.id,p.displayedLabelType,p.displayedLabelText]),key);
    const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../app/data/materials',topic+'.json'))),posts=new Map(Object.values(data.materials).flat().map(p=>[p.id,p]));
