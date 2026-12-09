@@ -1,9 +1,11 @@
-export const VIDEO_URL = "/videos/autodrive_news.mp4";
-export const DESKTOP_VIDEO_URL = "/videos/autodrive_news_desktop.mp4";
+export const VIDEO_ASSET_VERSION = "2026-12-09";
+export const VIDEO_URL = "/videos/autodrive_news.mp4?v=4a47e20b684f";
+export const DESKTOP_VIDEO_URL = "/videos/autodrive_news_desktop.mp4?v=bb8ca52e38fd";
 export const VIDEO_SUMMARY =
   "某市雨夜，一车主开启智驾以约 30 公里/小时撞上路面施工隔离桩（轻微刮痕、人无碍）。车主称系统未减速避让，厂家称碰撞前 2 秒已亮黄色接管提示，双方各执一词。";
 export type VideoSurface = "initial" | "pretest" | "reading";
 export type VideoMetrics = {
+  assetVersion?: string;
   enteredAt: number | null;
   videoLoaded: boolean;
   playedMs: number;
@@ -17,6 +19,7 @@ export type VideoMetrics = {
   surfaces: Record<VideoSurface, number>;
 };
 export const newVideo = (): VideoMetrics => ({
+  assetVersion: VIDEO_ASSET_VERSION,
   enteredAt: null,
   videoLoaded: false,
   playedMs: 0,

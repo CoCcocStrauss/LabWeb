@@ -107,7 +107,7 @@ fs.mkdirSync(out, { recursive: true });
       }));
       assert.ok(media.duration > 0 && media.height > 0);
       assert.ok(!(await page.locator("body").innerText()).includes("视频配有完整字幕，静音也可观看"));
-      assert.equal(await video.getAttribute("src"), mediaPath);
+      assert.equal(new URL(await video.getAttribute("src"), "http://127.0.0.1:3210").pathname, mediaPath);
       assert.equal(media.width > media.height, width >= 500);
       console.log("MEDIA", width, JSON.stringify(media));
       await video.evaluate((el) => {

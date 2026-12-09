@@ -43,7 +43,7 @@ fs.mkdirSync(out, { recursive: true });
         });
       }, draw);
       let mediaRequests = 0;
-      await page.route(/\/videos\/autodrive_news(?:_desktop)?\.mp4$/, (route) => {
+      await page.route(/\/videos\/autodrive_news(?:_desktop)?\.mp4(?:\?.*)?$/, (route) => {
         mediaRequests++;
         return width === 1280 ? route.abort() : route.continue();
       });
