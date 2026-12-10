@@ -1,4 +1,5 @@
 "use client";
+import { PROGRESS_EVENT_LIMIT, type ReadingBreak } from "../../../lib/readingProgress";
 import { activeShares } from "../lib/blinded";
 
 import {
@@ -40,7 +41,7 @@ export type ExperimentPageProps = {
   conditionN: 8 | 24 | 48;
   topic: TopicKey;
   initialReading: ReadingSnapshot;
-  onSnapshot: (r: ReadingSnapshot) => void;
+  onSnapshot: (r: ReadingSnapshot, urgent?: boolean) => void;
   onEnd: (r: ReadingEndData) => boolean;
 };
 export function ExperimentPage({
@@ -53,6 +54,7 @@ export function ExperimentPage({
 }: ExperimentPageProps) {
   const initial = useRef(initialReading).current,
     posts = initial.posts;
+  const readingBreaks = useRef(initial.readingBreaks ?? []);
   const spanning = initial.metrics?.version === READING_UI_VERSION;
   const dualZone = spanning && initial.metrics?.packingVersion === DUAL_ZONE_PACKING_VERSION;
   const inline = initial.metrics?.version !== PANEL_READING_UI_VERSION;
@@ -115,6 +117,7 @@ export function ExperimentPage({
     return {
       ...initial,
       savedAt: time,
+      readingBreaks: readingBreaks.current,
       actions: actionsRef.current,
       scrollY: y,
       maxScrollY: maxScroll.current,
@@ -123,8 +126,8 @@ export function ExperimentPage({
       postVisibilitySummary: snapshot.visibility,
     };
   }, [initial, now, scrollY, tracker]);
-  const checkpoint = useCallback(() => {
-    if (!ended.current) onSnapshot(capture());
+  const checkpoint = useCallback((urgent = false) => {
+    if (!ended.current) onSnapshot(capture(), urgent);
   }, [capture, onSnapshot]);
   const syncDetailVisibility = useCallback(() => {
     if (!inline) return;
@@ -408,27 +411,37 @@ export function ExperimentPage({
         checkpoint();
       }
     };
+    const recordBreak = (kind: ReadingBreak["kind"]) => {
+      if (ended.current || Date.now() >= initial.deadline) return;
+      readingBreaks.current = [
+        ...readingBreaks.current.slice(1 - PROGRESS_EVENT_LIMIT),
+        { kind, at: now(), ...tracker.visiblePosts() },
+      ];
+    };
     const visibility = () => {
       if (document.visibilityState === "hidden") {
+        recordBreak("hidden");
         tracker.hide(now(), scrollY());
         observer.current?.disconnect();
         detailObserver.current?.disconnect();
-        checkpoint();
+        checkpoint(true);
       } else {
+        recordBreak("visible");
         returned();
         if (openedRef.current && !inline) tracker.resumeDetail(now());
         else observe();
         tick();
-        checkpoint();
+        checkpoint(true);
       }
     };
     const pagehide = () => {
+      recordBreak("pagehide");
       pageActive.current = false;
       observationGeneration.current++;
       tracker.suspend(now(), scrollY());
       observer.current?.disconnect();
       detailObserver.current?.disconnect();
-      checkpoint();
+      checkpoint(true);
     };
     const pageshow = () => {
       pageActive.current = true;

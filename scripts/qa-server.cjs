@@ -66,6 +66,10 @@ async function main() {
       if(name==='save_experiment_pretest') await db.query('select save_experiment_pretest($1,$2,$3,$4,$5,$6::jsonb)',pre);
       else if(name==='save_experiment_pretest_v3') await db.query('select save_experiment_pretest_v3($1,$2,$3,$4,$5,$6::jsonb,$7)',[...pre,p.p_secret_hash]);
       else if(name==='save_experiment_pretest_fallback_v1') await db.query('select save_experiment_pretest_fallback_v1($1,$2,$3,$4,$5,$6::jsonb,$7,$8::jsonb,$9::jsonb)',[...pre,p.p_secret_hash,JSON.stringify(p.p_permission_check),JSON.stringify(p.p_assignment_fallback)]);
+      else if(name==='save_experiment_reading_progress') await db.query(
+        'select save_experiment_reading_progress($1,$2,$3,$4,$5,$6::jsonb)',
+        [p.p_uid,p.p_session_id,p.p_secret_hash,p.p_topic_key,p.p_condition_n,JSON.stringify(p.p_progress)],
+      );
       else if(name==='save_experiment_pretest_v8') await db.query('select save_experiment_pretest_v8($1,$2,$3,$4,$5,$6::jsonb,$7,$8::jsonb)',[...pre,p.p_secret_hash,JSON.stringify(p.p_permission_check)]);
       else if(name==='save_experiment_pretest_v7') await db.query('select save_experiment_pretest_v7($1,$2,$3,$4,$5,$6::jsonb,$7,$8::jsonb)',[...pre,p.p_secret_hash,JSON.stringify(p.p_permission_check)]);
       else if(name==='save_experiment_pretest_v6') await db.query('select save_experiment_pretest_v6($1,$2,$3,$4,$5,$6::jsonb,$7,$8::jsonb)',[...pre,p.p_secret_hash,JSON.stringify(p.p_permission_check)]);

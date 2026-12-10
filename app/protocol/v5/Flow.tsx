@@ -1,4 +1,5 @@
 "use client";
+import { useReadingProgress } from "../../lib/readingProgress";
 import { resolveCueParams, generatePostCues } from "../../lib/postCues";
 import { newBlind } from "./lib/blinded";
 import { BlindPage } from "./components/BlindPage";
@@ -250,11 +251,15 @@ function SessionFlow({
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, [update]);
 
+  const saveReadingProgress = useReadingProgress();
   const handleSnapshot = useCallback(
-    (reading: ReadingSnapshot) => {
-      update((s) => (s.phase === "experiment" ? { ...s, reading } : s));
+    (reading: ReadingSnapshot, urgent = false) => {
+      const current = sessionRef.current;
+      if (current?.phase !== "experiment") return;
+      update((s) => ({ ...s, reading }));
+      saveReadingProgress(current, reading, urgent);
     },
-    [update],
+    [update, saveReadingProgress],
   );
   const handleReadingEnd = useCallback(
     (endData: ReadingEndData) => {
@@ -269,6 +274,14 @@ function SessionFlow({
     },
     [update],
   );
+
+  const readingEnd = session?.endData?.endTime;
+  useEffect(() => {
+    const current = sessionRef.current;
+    if (readingEnd !== undefined && current?.reading && current.phase !== "complete") {
+      saveReadingProgress(current, current.reading, true, readingEnd);
+    }
+  }, [readingEnd, saveReadingProgress]);
 
   if (v4) return <V4Home />;
   if (v2)

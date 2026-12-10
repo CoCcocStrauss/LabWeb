@@ -46,6 +46,7 @@ export type ReadingSnapshot = {
   startTime: number;
   deadline: number;
   savedAt: number;
+  readingBreaks?: import("../../../lib/readingProgress").ReadingBreak[];
   metrics?: ReadingMetrics;
   actions: ActionLog[];
   scrollEvents: ScrollEvent[];

@@ -484,6 +484,12 @@ export class ReadingTracker {
         );
     }
   }
+  visiblePosts() {
+    return {
+      previewPostIds: [...this.states].filter(([, state]) => state.enter !== null).map(([id]) => id),
+      detailPostIds: [...this.detailStarts.keys()],
+    };
+  }
   context(id: string, surface: "preview" | "detail"): InteractionContext {
     return { surface, detailOpenedBefore: this.visits(id) > 0 };
   }
