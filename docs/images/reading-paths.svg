@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="262" viewBox="0 0 1024 262" role="img" aria-labelledby="title desc">
+  <title id="title">Different paths to the same share</title>
+  <desc id="desc">A reader can share from a preview immediately, or expand the post, close it and then share from the preview. The share button alone cannot distinguish these paths.</desc>
+  <rect width="1024" height="262" rx="18" fill="#f3f6f8"/>
+  <g fill="none" stroke-width="3">
+    <path d="M216 131H238Q261 131 261 108V84Q261 61 284 61H743Q766 61 766 84V108Q766 131 789 131H808" stroke="#37679c"/>
+    <path d="M216 131H238Q261 131 261 154V181Q261 204 284 204H743Q766 204 766 181V154Q766 131 789 131H808" stroke="#167466"/>
+  </g>
+  <path d="M808 131l-13-8v16z" fill="#253f57"/>
+  <path d="M519 204l-12-7v14z" fill="#167466"/>
+  <path d="M519 61l-12-7v14z" fill="#37679c"/>
+  <rect x="24" y="86" width="197" height="90" rx="12" fill="#fff" stroke="#a3b5c5"/>
+  <rect x="808" y="86" width="192" height="90" rx="12" fill="#253f57"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="21">
+    <text x="122" y="126" fill="#1c354c" font-weight="600">Post preview<tspan x="122" dy="26">appears</tspan></text>
+    <text x="904" y="126" fill="white" font-weight="600">Share from<tspan x="904" dy="26">the preview</tspan></text>
+    <text x="513" y="41" fill="#285987" font-weight="600">Stay on the preview</text>
+    <text x="513" y="113" font-family="Georgia, serif" font-size="25" fill="#213d54">Same button, different history</text>
+    <text x="513" y="144" fill="#475f70" font-size="19">Was the full post ever on screen?</text>
+    <g fill="#fff" stroke="#76aa9f">
+      <rect x="289" y="177" width="199" height="54" rx="10"/>
+      <rect x="538" y="177" width="199" height="54" rx="10"/>
+    </g>
+    <g fill="#106456" font-weight="600">
+      <text x="389" y="211">Open full post</text>
+      <text x="638" y="211">Collapse post</text>
+    </g>
+  </g>
+</svg>
